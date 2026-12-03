@@ -290,21 +290,26 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   80%  { transform: scale(0.97) rotate(-1.5deg); }
   100% { transform: none; opacity: 1; }
 }
+/* Melayang berkeliling: jalur organik (bukan sekadar naik-turun), sedikit berputar. */
 @keyframes sticker-float {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -7px; }
+  0%, 100% { translate: 0 0;        rotate: 0deg; }
+  20%      { translate: 14px -12px; rotate: 3deg; }
+  42%      { translate: 4px -22px;  rotate: -2deg; }
+  63%      { translate: -14px -8px; rotate: -4.5deg; }
+  82%      { translate: -6px 8px;   rotate: 1.5deg; }
 }
 .sticker-pop { opacity: 0; }
 [data-inview="true"] .sticker-pop {
   animation: sticker-pop 900ms var(--ease-out-expo) var(--pop-delay, 0ms) both;
 }
 .sticker-float {
-  animation: sticker-float 5.5s ease-in-out infinite;
-  transition: scale 400ms var(--ease-out-expo), rotate 400ms var(--ease-out-expo);
+  animation: sticker-float 9s ease-in-out infinite;
+  transition: scale 400ms var(--ease-out-expo);
 }
-.sticker-pop + .sticker-pop .sticker-float { animation-duration: 6.5s; animation-delay: -2s; }
+/* stiker kedua: tempo & arah berbeda supaya tidak bergerak kembar */
+.sticker-pop + .sticker-pop .sticker-float { animation-duration: 11.5s; animation-delay: -4s; animation-direction: reverse; }
 @media (hover: hover) {
-  .sticker-float:hover { scale: 1.08; rotate: -4deg; }
+  .sticker-float:hover { scale: 1.1; }
 }
 
 .feature-card { transition: transform 500ms var(--ease-out-expo), box-shadow 500ms var(--ease-out-expo); }
@@ -321,6 +326,14 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 .detail-btn:hover .detail-arrow, .detail-btn:focus-visible .detail-arrow { width: 16px; opacity: 1; transform: none; }
 
 .feature-cards::-webkit-scrollbar { display: none; }
+
+/* Kartu bisa ditarik (desktop) — lihat DraggableCard.tsx */
+@media (pointer: fine) and (min-width: 1024px) {
+  .drag-card { cursor: grab; touch-action: none; }
+  .drag-card[data-dragging] { cursor: grabbing; }
+  .drag-card[data-dragging] .feature-card { transform: translateY(-8px) scale(1.02); box-shadow: 0 40px 70px -30px rgb(10 10 10 / 0.4); }
+  .drag-card .detail-btn { cursor: pointer; }
+}
 
 @keyframes px-feature-bg { from { transform: translate3d(0, -1.4%, 0) scale(1.03); } to { transform: translate3d(0, 1.4%, 0) scale(1.03); } }
 @keyframes px-card-a { from { transform: translate3d(0, 40px, 0); } to { transform: translate3d(0, -40px, 0); } }

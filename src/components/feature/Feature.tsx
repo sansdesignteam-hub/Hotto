@@ -5,6 +5,7 @@ import { InView } from "@/components/ui/InView";
 import { RiseReveal } from "@/components/ui/RiseReveal";
 import { FeatureCard } from "./FeatureCard";
 import { Sticker } from "./Sticker";
+import { DraggableCard } from "./DraggableCard";
 
 /**
  * Section "Feature" (Figma 16:55, 1440×1039).
@@ -89,14 +90,18 @@ export function Feature() {
         {/* Kartu produk */}
         <div className="feature-cards mt-[150px] flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 [scrollbar-width:none] sm:justify-center lg:contents">
           <div className="px-card-a shrink-0 snap-center lg:absolute lg:left-[max(24px,calc(50%-653px))] lg:top-[330px] xl:top-[260px]">
-            <InView threshold={0.2} className="reveal-up">
-              <FeatureCard card={tinCard} />
-            </InView>
+            <DraggableCard>
+              <InView threshold={0.2} className="reveal-up">
+                <FeatureCard card={tinCard} />
+              </InView>
+            </DraggableCard>
           </div>
           <div className="px-card-b shrink-0 snap-center lg:absolute lg:right-[max(24px,calc(50%-661px))] lg:top-[470px] xl:top-[421px]">
-            <InView threshold={0.2} className="reveal-up" style={{ "--reveal-delay": "150ms" } as CSSProperties}>
-              <FeatureCard card={pouchCard} />
-            </InView>
+            <DraggableCard>
+              <InView threshold={0.2} className="reveal-up" style={{ "--reveal-delay": "150ms" } as CSSProperties}>
+                <FeatureCard card={pouchCard} />
+              </InView>
+            </DraggableCard>
           </div>
         </div>
       </div>
