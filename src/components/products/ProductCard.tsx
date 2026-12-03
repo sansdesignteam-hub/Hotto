@@ -65,7 +65,7 @@ export function ProductCard({ product, index, open, onToggle, duplicate = false 
       <span aria-hidden className="card-bg absolute -inset-4 -z-10 rounded-[24px] bg-page" />
 
       <div className="reveal-up shrink-0">
-        <div className="card-img">
+        <div className="card-img" data-cursor="">
           <PackageImage image={product.image} />
         </div>
       </div>

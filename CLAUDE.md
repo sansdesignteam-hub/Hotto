@@ -118,6 +118,12 @@ latte di Figma (kaleng minuman merek lain, tertutup penuh) sengaja tidak dipakai
 
 Efek teks = `components/ui/RiseReveal.tsx` (konsep balok seperti video referensi, tapi gerak vertikal & satu balok); gradasi headline mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran, `@property --gp`; berhenti saat hero di luar layar & reduce-motion). Kemasan tanpa drop-shadow.
 
+**Kursor kustom** (`components/ui/CustomCursor.tsx`, dipasang di `app/layout.tsx`; kursor sistem tetap tampil):
+titik hijau tua yang mengikuti dengan jeda & memanjang ke arah gerak → cincin (`mix-blend-mode: difference`) di atas
+link/tombol → lingkaran lime di atas elemen ber-`data-cursor`. Isi atribut = label (`"Roll"` kemasan hero, `"Drag"`
+kartu Feature & testimoni), kosong = lingkaran lime kecil tanpa label (foto produk & Wellness). Hilang di input teks,
+mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `data-cursor`.
+
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.
 

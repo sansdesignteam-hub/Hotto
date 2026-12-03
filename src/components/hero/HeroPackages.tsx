@@ -52,7 +52,7 @@ export function HeroPackages() {
     <div ref={ref} className="pointer-events-none absolute inset-0 [--mx:0] [--my:0]">
       {/* Kaleng (paling belakang) */}
       <div className="drop-tin absolute left-[66.15%] top-[31.67%] h-[42.21%] w-[37.99%]">
-        <div ref={tinRoll} className="roll absolute inset-0">
+        <div ref={tinRoll} className="roll absolute inset-0" data-cursor="Roll">
           <div className="follow float-tin absolute inset-0 flex items-center justify-center [--depth:10px]">
             <div className="tilt-tin relative h-[83.29%] w-[79.79%]">
               <CroppedImage {...packages.tin} sizes={sizes} eager className={grab} />
@@ -63,7 +63,7 @@ export function HeroPackages() {
 
       {/* Pouch — fokus utama */}
       <div className="drop-pouch absolute left-[28.39%] top-[-0.59%] h-[77.57%] w-[48.95%]">
-        <div ref={pouchRoll} className="roll absolute inset-0">
+        <div ref={pouchRoll} className="roll absolute inset-0" data-cursor="Roll">
           <div className="follow float-pouch absolute inset-0 [--depth:16px]">
             <CroppedImage {...packages.pouch} sizes={sizes} eager className={grab} />
           </div>
@@ -72,7 +72,7 @@ export function HeroPackages() {
 
       {/* Foil — paling depan, berhenti diagonal */}
       <div className="drop-foil absolute left-0 top-[53.52%] h-[31.38%] w-[56.73%]">
-        <div ref={foilRoll} className="roll absolute inset-0">
+        <div ref={foilRoll} className="roll absolute inset-0" data-cursor="Roll">
           <div className="follow float-foil absolute inset-0 flex items-center justify-center [--depth:26px]">
             <div className="tilt-foil relative h-[61.17%] w-[95.19%]">
               <CroppedImage {...packages.foil} sizes={sizes} eager className={grab} />

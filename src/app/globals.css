@@ -432,6 +432,32 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   }
 }
 
+/* ───────────────────────── Kursor "tetes matcha" ─────────────────────────
+   Lihat components/ui/CustomCursor.tsx. Ukuran dasar 84px, mode = skala via JS. */
+.matcha-cursor {
+  position: fixed; left: 0; top: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 9999px;
+  pointer-events: none; will-change: transform;
+  transform: scale(0);
+  background: var(--color-forest);
+  border: 0 solid var(--color-forest);
+  transition: background-color 300ms ease-out, border-width 300ms ease-out;
+}
+.matcha-cursor[data-ready] { display: flex; }
+/* cincin 1.5px setelah diskalakan 40/84 */
+.matcha-cursor[data-mode="ring"] { background: transparent; border-width: 3.2px; border-color: #fff; mix-blend-mode: difference; }
+/* difference: cincin putih tampil gelap di latar terang, terang di tombol gelap */
+.matcha-cursor[data-mode="media"],
+.matcha-cursor[data-mode="plain"] { background: var(--color-lime); }
+.matcha-cursor[data-mode="plain"] { background: rgb(224 244 144 / 0.85); }
+.matcha-cursor-label {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-ink); opacity: 0; transform: scale(0.6);
+  transition: opacity 200ms ease-out, transform 400ms var(--ease-out-expo);
+}
+.matcha-cursor[data-mode="media"] .matcha-cursor-label { opacity: 1; transform: none; transition-delay: 80ms; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,

@@ -134,7 +134,14 @@ export function DraggableCard({ children, className = "" }: { children: ReactNod
     };
 
     // Kembali ke posisi semula bila layar mengecil ke layout mobile.
+    const syncCursor = () => {
+      if (mq.matches) el.dataset.cursor = "Drag";
+      else delete el.dataset.cursor;
+    };
+    syncCursor();
+
     const onMq = () => {
+      syncCursor();
       if (mq.matches) return;
       cancelAnimationFrame(frame);
       Object.assign(s, { x: 0, y: 0, vx: 0, vy: 0, rot: 0 });

@@ -39,7 +39,7 @@ export function Wellness() {
         <div className="flex w-full flex-col gap-6">
           {/* Foto besar: melebar dari tengah saat di-scroll + stiker "Yummy!" */}
           <InView threshold={0.25} className="relative">
-            <div className="wl-hero relative aspect-[4/5] overflow-clip rounded-[24px] bg-line sm:aspect-[16/10] lg:aspect-[1280/715]">
+            <div data-cursor="" className="wl-hero relative aspect-[4/5] overflow-clip rounded-[24px] bg-line sm:aspect-[16/10] lg:aspect-[1280/715]">
               <div className="wl-hero-img absolute inset-0">
                 <CroppedImage {...hero} sizes="(min-width: 1440px) 1280px, 100vw" />
               </div>
@@ -57,7 +57,7 @@ export function Wellness() {
             <div className="flex flex-col gap-6">
               {/* Wellness */}
               <InView threshold={0.2} className="reveal-up">
-                <article className="wl-card relative aspect-[628/459] overflow-hidden rounded-[24px] border border-card-line bg-white shadow-soft lg:aspect-auto lg:h-[459px]">
+                <article data-cursor="" className="wl-card relative aspect-[628/459] overflow-hidden rounded-[24px] border border-card-line bg-white shadow-soft lg:aspect-auto lg:h-[459px]">
                   <div className="absolute inset-x-[-1px] bottom-0 h-[77.1%] overflow-hidden">
                     <Image
                       src={wellnessCard.image.src}
@@ -75,7 +75,7 @@ export function Wellness() {
 
               {/* Lifestyle */}
               <InView threshold={0.2} className="reveal-up flex-1" style={delay(120)}>
-                <article className="wl-card relative aspect-[628/495] h-full overflow-hidden rounded-[24px] border border-card-line shadow-soft lg:aspect-auto">
+                <article data-cursor="" className="wl-card relative aspect-[628/495] h-full overflow-hidden rounded-[24px] border border-card-line shadow-soft lg:aspect-auto">
                   <div className="absolute inset-0 overflow-hidden">
                     <div className="wl-zoom absolute inset-0">
                       <CroppedImage {...lifestyleCard.image} sizes="(min-width: 1024px) 630px, 100vw" />

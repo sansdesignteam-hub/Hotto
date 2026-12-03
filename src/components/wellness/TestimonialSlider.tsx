@@ -110,6 +110,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
       {/* Slide */}
       <div
         className={`w-full overflow-clip ${count > 1 ? "cursor-grab touch-pan-y select-none active:cursor-grabbing" : ""}`}
+        data-cursor={count > 1 ? "Drag" : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

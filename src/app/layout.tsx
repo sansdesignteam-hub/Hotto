@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 
 // Font lokal: di-preload & diberi fallback Arial yang ukurannya disesuaikan,
 // supaya headline tidak berubah jumlah baris saat font selesai dimuat (CLS).
@@ -29,7 +30,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${interTight.variable} ${firaCode.variable}`}>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <CustomCursor />
+      </body>
     </html>
   );
 }
