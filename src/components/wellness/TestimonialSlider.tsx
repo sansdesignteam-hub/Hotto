@@ -15,21 +15,13 @@ const DURATION = 7000;
  * - Berganti otomatis tiap 7 s; garis aktif terisi sebagai penanda waktu.
  *   Berhenti saat kursor di atas kartu, saat digeser, saat di luar layar,
  *   dan bila pengguna memilih "reduce motion".
- * - Kutipan menghitam kata demi kata mengikuti scroll; saat slide berganti diputar ulang (QuoteFill).
+ * - Kutipan menghitam kata demi kata saat terlihat / slide berganti (QuoteFill).
  */
 export function TestimonialSlider({ items }: { items: Testimonial[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduce, setReduce] = useState(false);
-  // setelah slide pertama berganti, kutipan slide aktif diputar ulang (abu → hitam)
-  const [changed, setChanged] = useState(false);
-  const shown = useRef(0);
-  useEffect(() => {
-    if (index === shown.current) return;
-    shown.current = index;
-    setChanged(true);
-  }, [index]);
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, dx: 0, t: 0, axis: "" as "" | "x" | "y" });
@@ -131,7 +123,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
         >
           {items.map((t, i) => (
             <div
-              key={t.name}
+              key={i}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}`}
@@ -150,7 +142,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
                   )}
                 </div>
                 <blockquote className="w-full text-[26px] leading-[1.2] text-black sm:text-[37px]">
-                  <QuoteFill key={changed && i === index ? `r${index}` : "s"} quote={t.quote} replay={changed && i === index} />
+                  <QuoteFill quote={t.quote} />
                 </blockquote>
                 <figcaption className="w-full">
                   <p className="flex items-center gap-1.5 text-[20px] font-medium leading-[1.5] text-black sm:text-[24px]">
@@ -170,7 +162,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
         <div className="flex items-center gap-1.5">
           {items.map((t, i) => (
             <button
-              key={t.name}
+              key={i}
               type="button"
               aria-label={`Show testimonial ${i + 1}`}
               aria-current={i === index}

@@ -409,37 +409,22 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 .dot-fill { transform-origin: 0 50%; }
 .dot-run { animation: dot-run var(--dot-duration, 7s) linear both; }
 
-/* Kutipan: tanpa animasi = hitam penuh; animasi abu → hitam di bawah */
+/* Kutipan: abu → hitam kata demi kata saat terlihat (QuoteFill) */
+.qf-word { transition: color 500ms ease-out; transition-delay: calc(150ms + var(--qi) * 55ms); }
+.quote-fill[data-play="false"] .qf-word { color: rgb(0 0 0 / 0.4); transition-duration: 0s; transition-delay: 0s; }
 
 @keyframes wl-hero-open {
   from { clip-path: inset(0 7% round 24px); }
   to   { clip-path: inset(0 0 round 24px); }
 }
 @keyframes wl-hero-zoom { from { transform: scale(1.18); } to { transform: none; } }
-@keyframes qf-word { from { color: rgb(0 0 0 / 0.4); } to { color: rgb(0 0 0); } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .wl-hero { animation: wl-hero-open linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
     .wl-hero-img { animation: wl-hero-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
-    .testimonial-card { view-timeline: --quote block; }
-    .qf-word {
-      animation: qf-word linear both;
-      animation-timeline: --quote;
-      animation-range: cover var(--qs) cover var(--qe);
-    }
   }
 }
-/* slide berganti → kata demi kata menghitam berdasarkan waktu */
-@media (prefers-reduced-motion: no-preference) {
-  .qf-replay .qf-word {
-    animation: qf-word 450ms ease-out both;
-    animation-timeline: auto;
-    animation-range: normal;
-    animation-delay: calc(250ms + var(--qi) * 45ms);
-  }
-}
-
 /* ───────────────────────── Kursor "tetes matcha" ─────────────────────────
    Lihat components/ui/CustomCursor.tsx. Ukuran dasar 84px, mode = skala via JS. */
 .matcha-cursor {
@@ -475,6 +460,7 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   .burst, .burst-spin, .burst-bob { animation: none !important; }
   .burst { opacity: 1; }
   .testimonial-track, .testimonial-slide { transition: none !important; }
+  .qf-word { color: rgb(0 0 0) !important; transition: none !important; }
   .pill, .avatar-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
   .sticker-pop { opacity: 1; }
   .rr-block { display: none; }
