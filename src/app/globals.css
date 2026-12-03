@@ -322,7 +322,7 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 
 .feature-cards::-webkit-scrollbar { display: none; }
 
-@keyframes px-feature-bg { from { transform: translate3d(0, -3%, 0) scale(1.07); } to { transform: translate3d(0, 3%, 0) scale(1.07); } }
+@keyframes px-feature-bg { from { transform: translate3d(0, -1.4%, 0) scale(1.03); } to { transform: translate3d(0, 1.4%, 0) scale(1.03); } }
 @keyframes px-card-a { from { transform: translate3d(0, 40px, 0); } to { transform: translate3d(0, -40px, 0); } }
 @keyframes px-card-b { from { transform: translate3d(0, 110px, 0); } to { transform: translate3d(0, -110px, 0); } }
 

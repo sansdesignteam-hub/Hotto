@@ -88,7 +88,7 @@ Harga, link detail & aksi keranjang masih placeholder (belum ada data).
 `50% − 653px`, kanan `50% − 661px` dari kanan). Di 1024–1279 kartu diturunkan agar tidak menabrak paragraf.
 Mobile: judul → stiker → kartu digeser horizontal (snap) di atas foto. Gerak: label/judul (rise reveal balok hijau tua)
 → deskripsi → stiker "pop" memantul lalu melayang (hover: membesar & miring) → kartu naik. Scroll: foto latar
-bergeser ±3% (lebih lambat dari halaman), kartu kiri ±40px & kanan ±110px (kedalaman, lg+). Hover kartu: terangkat
+bergeser ±1,4% & scale 1.03 (lebih lambat dari halaman; pembesaran dijaga minimal karena sumber foto hanya 867 px — ganti dengan foto ≥ 2900 px bila ada, kualitas 90), kartu kiri ±40px & kanan ±110px (kedalaman, lg+). Hover kartu: terangkat
 8px + bayangan, foto zoom 1.05, tombol terisi hitam dari bawah dan panah muncul. Font Helvetica Neue & Cascadia Code
 di Figma diganti Inter Tight & Fira Code (konsisten dengan section lain). Harga per-kg kartu kiri ditulis
 `€1.833,33/Kg` (di Figma `€1,833,33/Kg`, kemungkinan salah ketik); ukuran teks per-kg disamakan 16px.
