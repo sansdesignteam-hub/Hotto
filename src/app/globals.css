@@ -58,33 +58,47 @@ body {
   }
 }
 
-/* ───────────────────────── Hero: headline gradient ─────────────────────────
-   Gradasi white → lime bergerak bolak-balik mengikuti arah gradasinya.
-   Posisi awal = Figma (putih kiri, lime kanan). 10 dtk tiap arah = siklus 20 dtk. */
+/* ───────────────────────── Block reveal (headline & judul section) ─────────────────────────
+   Per baris: balok lead tumbuh dari kiri → balok aksen menyusul → keduanya menyusut ke kanan.
+   Teks muncul tepat saat tertutup balok. Lihat components/ui/BlockReveal.tsx. */
 
 .headline-gradient {
-  background-image: linear-gradient(90deg, #fff 0%, var(--color-lime-glow) 50%, #fff 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
+  background-image: linear-gradient(90deg, #fff, var(--color-lime-glow));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-@keyframes headline-flow {
-  from { background-position: 0% 50%; }
-  to   { background-position: 100% 50%; }
+
+@keyframes br-wipe {
+  0%   { transform: scaleX(0); transform-origin: 0 50%; }
+  45%  { transform: scaleX(1); transform-origin: 0 50%; }
+  55%  { transform: scaleX(1); transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); transform-origin: 100% 50%; }
 }
+@keyframes br-text-in {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+.br-block {
+  position: absolute;
+  inset: -0.04em -0.06em -0.14em;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.br-lead   { background: var(--br-lead); animation: br-wipe 820ms cubic-bezier(0.77, 0, 0.18, 1) var(--br-delay, 0ms) both; }
+.br-accent { background: var(--br-accent); animation: br-wipe 820ms cubic-bezier(0.77, 0, 0.18, 1) calc(var(--br-delay, 0ms) + 130ms) both; }
+.br-text   { animation: br-text-in 820ms linear var(--br-delay, 0ms) both; }
+
+/* Di section yang di-scroll: tunggu sampai masuk layar. */
+[data-inview="false"] .br-block,
+[data-inview="false"] .br-text { animation-play-state: paused; }
 
 /* ───────────────────────── Hero: intro timeline ─────────────────────────
-   0.15–0.90  headline per baris (baris 2 +120 ms)
+   0.15–1.10  headline per baris dengan block reveal (baris 2 +120 ms)
    0.35–2.35  kemasan turun lembut: pouch → kaleng → foil
    0.85–1.45  deskripsi & tombol fade
    setelah mendarat: kemasan melayang halus & mengikuti mouse            */
 
-@keyframes line-rise {
-  from { transform: translateY(105%); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
-}
 @keyframes fade-up {
   from { transform: translateY(10px); opacity: 0; }
   to   { transform: translateY(0); opacity: 1; }
@@ -140,7 +154,6 @@ body {
   50%      { translate: 0 var(--float-y); }
 }
 
-.intro-line   { animation: line-rise 620ms var(--ease-out-expo) both, headline-flow 10s ease-in-out infinite alternate; }
 .intro-fade   { animation: fade-up 520ms var(--ease-out-expo) both; }
 .intro-appear { animation: fade-in 600ms ease-out both; }
 
@@ -164,16 +177,13 @@ body {
 .float-foil  { --float-y: -8px; animation: float 5.2s ease-in-out 2.5s infinite; }
 
 /* Loop dijeda saat hero tidak terlihat (hemat baterai) — lihat HeroMotionGate. */
-[data-offscreen="true"] .intro-line,
 [data-offscreen="true"] .follow { animation-play-state: paused; }
 
 /* ───────────────────────── Scroll reveal (Our Products) ───────────────────────── */
 
-.reveal-mask { transform: translateY(105%); opacity: 0; transition: transform 700ms var(--ease-out-expo), opacity 700ms var(--ease-out-expo); }
 .reveal-line { transform: scaleX(0); transform-origin: 0 50%; transition: transform 900ms var(--ease-out-expo) 150ms; }
 .reveal-up   { transform: translateY(var(--reveal-y, 20px)); opacity: 0; transition: transform 700ms var(--ease-out-expo), opacity 600ms ease-out; transition-delay: var(--reveal-delay, 0ms); }
 
-[data-inview="true"] .reveal-mask,
 [data-inview="true"] .reveal-up { transform: none; opacity: 1; }
 [data-inview="true"] .reveal-line { transform: scaleX(1); }
 
@@ -208,14 +218,15 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .intro-line, .intro-fade, .intro-appear,
+  .br-block, .br-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil, .land-shadow,
   .float-pouch, .float-tin, .float-foil,
   .mist-blob, .marquee-track, .powder-dot { animation: none !important; }
   .follow { transform: none !important; transition: none !important; }
+  .br-block { display: none; }
   .tilt-tin  { transform: rotate(15.07deg); }
   .tilt-foil { transform: rotate(-12.93deg); }
   .land-shadow { filter: drop-shadow(0 22px 22px rgb(12 30 8 / 0.34)); }
   .powder-dot { opacity: var(--o); }
-  .reveal-mask, .reveal-line, .reveal-up { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .reveal-line, .reveal-up { transform: none !important; opacity: 1 !important; transition: none !important; }
 }

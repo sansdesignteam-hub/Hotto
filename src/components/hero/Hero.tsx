@@ -3,6 +3,7 @@ import { SiteHeader } from "./SiteHeader";
 import { HeroPackages } from "./HeroPackages";
 import { ScrollDownButton } from "./ScrollDownButton";
 import { HeroMotionGate } from "./HeroMotionGate";
+import { BlockReveal } from "@/components/ui/BlockReveal";
 
 const headlineLines = ["Premium Matcha,", "Perfectly Crafted"];
 
@@ -54,13 +55,10 @@ export function Hero() {
 
           <h1 className="w-full whitespace-nowrap text-[clamp(34px,11.2vw,44px)] font-medium leading-none sm:text-[60px] lg:text-[66px] xl:text-[80px]">
             {headlineLines.map((line, i) => (
-              <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-                <span
-                  className="intro-line headline-gradient block"
-                  style={{ animationDelay: `${150 + i * 120}ms` }}
-                >
+              <span key={line} className="flex justify-center">
+                <BlockReveal delay={150 + i * 120} className="headline-gradient">
                   {line}
-                </span>
+                </BlockReveal>
               </span>
             ))}
           </h1>
