@@ -18,10 +18,12 @@ src/
   components/
     hero/         Hero, SiteHeader, HeroPackages, ScrollDownButton
     products/     OurProducts (judul, carousel), ProductCard
-    feature/      Feature, FeatureCard, Sticker
+    feature/      Feature, FeatureCard, Sticker, DraggableCard
+    wellness/     Wellness (judul, foto besar + stiker, bento), QuoteFill
     ui/           CroppedImage (crop gambar ala Figma), useInView, InView, RiseReveal
   data/products.ts  data produk + crop kemasan
   data/feature.ts   teks, harga & foto kartu section Feature
+  data/wellness.ts  teks, foto & testimoni section Wellness
 ```
 
 ## Section
@@ -29,6 +31,7 @@ src/
 |---|---|---|
 | Hero | `4:109` (1440×978) | banner promo, navbar, foto langit + produk + rumput (3 layer), headline, CTA, tombol scroll down |
 | Our Products | `4:166` (1440×637) | judul, 3 produk dengan garis pemisah, panah carousel |
+| Wellness | `20:101` (1440×2156) | judul hijau di latar mint, foto besar wanita minum matcha + stiker starburst "Yummy!", bento: kartu wellness (daun teh), kartu lifestyle (latte + 3 pil manfaat), kartu testimoni |
 | Feature | `16:55` (1440×1039) | label + judul + deskripsi, 2 stiker (Pure Harmony / Calm Essence), foto latar whisk matcha (dibalik horizontal, pudar putih di atas), 2 kartu produk mengambang dengan harga & tombol Detail Product |
 
 ## Token desain (dari Figma)
@@ -96,6 +99,15 @@ bergeser ±3% & scale 1.07 (lebih lambat dari halaman). Foto latar HD dari Figma
 8px + bayangan, foto zoom 1.05, tombol terisi hitam dari bawah dan panah muncul. Font Helvetica Neue & Cascadia Code
 di Figma diganti Inter Tight & Fira Code (konsisten dengan section lain). Harga per-kg kartu kiri ditulis
 `€1.833,33/Kg` (di Figma `€1,833,33/Kg`, kemungkinan salah ketik); ukuran teks per-kg disamakan 16px.
+
+**Wellness (20:101)**: judul rise reveal (balok hijau tua) → foto besar **melebar dari tengah** saat di-scroll
+(clip-path inset 7% → 0) sambil zoom-out 1.18 → 1 (scroll-driven; kotak foto `overflow-clip`, bukan hidden, supaya
+`view()` mengukur scroll halaman) → stiker "Yummy!" meletup, berputar pelan 24 s & mengambang (hover: berputar cepat)
+→ kartu bento naik berurutan (0/120/240 ms) → 3 pil manfaat meluncur dari kanan → kutipan testimoni **menghitam
+kata demi kata mengikuti scroll** (`QuoteFill`): saat kartu di tengah layar batasnya tepat setelah "powerful" seperti
+Figma, tanpa dukungan/reduce-motion tampil dua warna statis. Hover kartu: foto zoom 1.05. Indikator slide testimoni
+mengikuti jumlah testimoni di `data/wellness.ts` (desain menampilkan 4, baru ada 1 testimoni). Foto lapis bawah kartu
+latte di Figma (kaleng minuman merek lain, tertutup penuh) sengaja tidak dipakai.
 
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).

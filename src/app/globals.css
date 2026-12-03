@@ -22,6 +22,13 @@
   --color-line-soft: #e5e0e0;
   --color-moss: #1a2c01;
   --color-umber: #201601;
+  /* Section Wellness (20:101) */
+  --color-mint: #edfcef;
+  --color-leaf: #0a4912;
+  --color-card-line: #e5e5e5;
+  --color-burst-ink: #586b0b;
+  --color-soft-gray: #838383;
+  --shadow-soft: 4px 8px 30px 0 rgb(183 183 183 / 0.25);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -356,12 +363,76 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   }
 }
 
+/* ───────────────────────── Wellness (20:101) ─────────────────────────
+   Judul rise reveal → foto besar melebar dari tengah (scroll) + stiker "Yummy!" meletup
+   dan berputar pelan → bento naik berurutan → pil manfaat meluncur dari kanan →
+   kutipan testimoni menghitam kata demi kata mengikuti scroll. Hover kartu: foto zoom. */
+
+/* Stiker starburst */
+@keyframes burst-pop {
+  0%   { transform: scale(0) rotate(-120deg); opacity: 0; }
+  65%  { transform: scale(1.12) rotate(8deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes burst-spin { to { rotate: 360deg; } }
+@keyframes burst-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.burst { opacity: 0; transform-origin: 50% 50%; }
+[data-inview="true"] .burst { animation: burst-pop 900ms var(--ease-out-expo) 450ms both; }
+.burst-spin { animation: burst-spin 24s linear infinite; }
+.burst-bob { animation: burst-bob 4.5s ease-in-out infinite; }
+@media (hover: hover) {
+  .burst-bob:hover .burst-spin { animation-duration: 3s; }
+}
+
+/* Kartu bento */
+.wl-zoom { transition: transform 900ms var(--ease-out-expo); }
+@media (hover: hover) {
+  .wl-card:hover .wl-zoom { transform: scale(1.05); }
+}
+
+/* Pil manfaat */
+.pill { opacity: 0; transform: translateX(28px); transition: opacity 500ms ease-out, transform 800ms var(--ease-out-expo), background-color 300ms ease-out; transition-delay: var(--pill-delay, 0ms); }
+[data-inview="true"] .pill { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .pill:hover { background-color: rgb(0 0 0 / 0.42); transition-delay: 0ms; }
+}
+
+/* Avatar testimoni */
+.avatar-pop { transform: scale(0.6); opacity: 0; transition: transform 800ms var(--ease-out-expo) 350ms, opacity 400ms ease-out 350ms; }
+[data-inview="true"] .avatar-pop { transform: none; opacity: 1; }
+
+/* Kutipan: tampilan dasar = Figma (dua warna) */
+.qf-soft { color: rgb(0 0 0 / 0.4); }
+
+@keyframes wl-hero-open {
+  from { clip-path: inset(0 7% round 24px); }
+  to   { clip-path: inset(0 0 round 24px); }
+}
+@keyframes wl-hero-zoom { from { transform: scale(1.18); } to { transform: none; } }
+@keyframes qf-word { from { color: rgb(0 0 0 / 0.4); } to { color: rgb(0 0 0); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wl-hero { animation: wl-hero-open linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .wl-hero-img { animation: wl-hero-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .testimonial-card { view-timeline: --quote block; }
+    .qf-word {
+      animation: qf-word linear both;
+      animation-timeline: --quote;
+      animation-range: cover var(--qs) cover var(--qe);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
-  .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float { animation: none !important; }
+  .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float,
+  .burst, .burst-spin, .burst-bob { animation: none !important; }
+  .burst { opacity: 1; }
+  .pill, .avatar-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
   .sticker-pop { opacity: 1; }
   .rr-block { display: none; }
   .follow { transform: none !important; transition: none !important; }
