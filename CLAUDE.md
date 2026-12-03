@@ -44,7 +44,7 @@ src/
 - Ukuran pecahan di Our Products (18.793 / 13.155 / gap 46.983) dibulatkan ke 19 / 13 / 47.
 - Gambar produk di Our Products = aset yang sama dengan hero (pouch, kaleng, sachet).
 - Logo HOTTO berupa PNG di Figma.
-- Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk, baris produk jadi carousel geser).
+- Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk).
 
 ## Interaktif
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
@@ -72,6 +72,14 @@ kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` t
 
 **Our Products (saat di-scroll)**: judul dengan efek "settle", garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
 muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
+
+**Deretan produk (carousel tanpa ujung)**: produk dirender 3× (mulai di salinan tengah, `scrollLeft` dilompatkan ±1 set
+saat keluar dari salinan tengah — tidak dilakukan saat ada card terbuka). Desktop bergulir sendiri 40 px/s, berhenti
+saat kursor di atas deretan, 2 detik setelah wheel/panah, saat di luar layar, dan saat reduce-motion; layar sentuh
+digeser manual dengan snap. Card **terbuka** saat hover (desktop) / fokus keyboard / tap (`data-open`): latar `page`,
+gambar naik & membesar, panel aksi (Add to cart, View details, info ongkir) melebar 190 px. Di < md card tidak
+melebar — panel aksi menggantikan deskripsi. CSS: `.product-track`, `.product-card`, `.card-*` di globals.css.
+Harga, link detail & aksi keranjang masih placeholder (belum ada data).
 
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).

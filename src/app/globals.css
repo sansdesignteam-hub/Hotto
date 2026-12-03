@@ -175,6 +175,61 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 [data-inview="true"] .reveal-up { transform: none; opacity: 1; }
 [data-inview="true"] .reveal-line { transform: scaleX(1); }
 
+/* ───────────────────────── Our Products: deretan tanpa ujung + card terbuka ───────────────────────── */
+
+.product-track {
+  scrollbar-width: none;
+  /* ruang kiri: rata dengan judul di desktop lebar */
+  padding-inline: max(20px, calc(50% - 604px));
+  overscroll-behavior-x: contain;
+}
+.product-track::-webkit-scrollbar { display: none; }
+/* Snap hanya untuk layar sentuh — di desktop gulir otomatis harus mulus. */
+@media (pointer: coarse) { .product-track { scroll-snap-type: x mandatory; } }
+
+.product-card { --open-ease: var(--ease-out-expo); }
+.card-bg {
+  opacity: 0; transform: scale(0.96);
+  transition: opacity 400ms ease-out, transform 600ms var(--open-ease);
+}
+.card-img { transition: transform 600ms var(--open-ease); }
+.card-extra {
+  width: 0; overflow: hidden;
+  transition: width 600ms var(--open-ease);
+}
+.card-extra-inner {
+  opacity: 0; transform: translateX(-12px);
+  transition: opacity 300ms ease-out, transform 600ms var(--open-ease);
+}
+
+/* Terbuka: hover (desktop), fokus keyboard, atau tap (data-open) */
+.product-card[data-open="true"] .card-bg,
+.product-card:focus-within .card-bg { opacity: 1; transform: none; }
+.product-card[data-open="true"] .card-img,
+.product-card:focus-within .card-img { transform: translateY(-6px) scale(1.06); }
+.product-card[data-open="true"] .card-extra,
+.product-card:focus-within .card-extra { width: 190px; }
+.product-card[data-open="true"] .card-extra-inner,
+.product-card:focus-within .card-extra-inner { opacity: 1; transform: none; transition-delay: 120ms; }
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .card-bg { opacity: 1; transform: none; }
+  .product-card:hover .card-img { transform: translateY(-6px) scale(1.06); }
+  .product-card:hover .card-extra { width: 190px; }
+  .product-card:hover .card-extra-inner { opacity: 1; transform: none; transition-delay: 120ms; }
+}
+
+/* Layar sempit: card tidak melebar — panel aksi menggantikan deskripsi (judul tetap terlihat). */
+@media (max-width: 767px) {
+  .product-card .card-extra {
+    position: absolute; right: 0; bottom: 9.4px; height: auto; width: 172px !important;
+    overflow: visible; pointer-events: none;
+  }
+  .product-card .card-extra-inner { width: 172px; padding-left: 0; transform: translateY(10px); }
+  .product-card[data-open="true"] .card-extra { pointer-events: auto; }
+  .card-desc { transition: opacity 250ms ease-out; }
+  .product-card[data-open="true"] .card-desc { opacity: 0; }
+}
+
 /* ───────────────────────── Our Products: latar judul (2 variasi) ───────────────────────── */
 
 /* B · Marquee — teks raksasa bergaris tipis berjalan pelan */
@@ -205,4 +260,5 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   .tilt-foil { transform: rotate(-12.93deg); }
   .powder-dot { opacity: var(--o); }
   .reveal-line, .reveal-up { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .card-bg, .card-img, .card-extra, .card-extra-inner { transition-duration: 0ms !important; }
 }

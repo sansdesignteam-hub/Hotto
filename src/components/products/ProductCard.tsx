@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { CroppedImage } from "@/components/ui/CroppedImage";
 import { packages, type Product } from "@/data/products";
@@ -27,30 +28,80 @@ function PackageImage({ image }: { image: Product["image"] }) {
   );
 }
 
-export function ProductCard({ product, index }: { product: Product; index: number }) {
+type Props = {
+  product: Product;
+  /** Posisi dalam satu set (0–2), untuk jeda reveal kiri → kanan. */
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+};
+
+/**
+ * Card produk. Terbuka saat kursor di atasnya (desktop), saat difokus keyboard,
+ * atau saat di-tap (perangkat sentuh): card melebar, gambar membesar, dan panel
+ * aksi muncul di kanan. Lihat `.product-card` di globals.css.
+ */
+export function ProductCard({ product, index, open, onToggle }: Props) {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.3 });
   // Desktop: jeda 100 ms berurutan kiri → kanan. Mobile: tiap card muncul sendiri.
   const delay = { "--stagger": `${index * 100}ms` } as CSSProperties;
+
+  const onClick = () => {
+    if (window.matchMedia("(hover: none)").matches) onToggle();
+  };
 
   return (
     <article
       ref={ref}
       data-inview={inView}
+      data-open={open}
+      onClick={onClick}
       style={delay}
-      className="group flex h-[242.4px] items-center gap-[22.5px] [--reveal-delay:0ms] [--reveal-y:10px] md:[--reveal-delay:var(--stagger)] md:[--reveal-y:20px]"
+      className="product-card relative isolate flex h-[242.4px] items-center gap-[22.5px] [--reveal-delay:0ms] [--reveal-y:10px] md:[--reveal-delay:var(--stagger)] md:[--reveal-y:20px]"
     >
+      <span aria-hidden className="card-bg absolute -inset-4 -z-10 rounded-[24px] bg-page" />
+
       <div className="reveal-up shrink-0">
-        <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+        <div className="card-img">
           <PackageImage image={product.image} />
         </div>
       </div>
 
-      <div className="reveal-up flex h-[223.6px] w-[172px] flex-col justify-between text-ink">
+      <div className="reveal-up flex h-[223.6px] w-[172px] shrink-0 flex-col justify-between text-ink">
         <h3 className="flex flex-col gap-[7.5px] text-[19px] font-normal leading-none tracking-[-0.02em]">
           <span>{product.grade}</span>
           <span>{product.size}</span>
         </h3>
-        <p className="text-[13px] leading-[1.2]">{product.description}</p>
+        <p className="card-desc text-[13px] leading-[1.2]">{product.description}</p>
+      </div>
+
+      {/* Panel aksi — melebar saat card terbuka */}
+      <div className="card-extra h-[223.6px] shrink-0">
+        <div className="card-extra-inner flex h-full w-[190px] flex-col justify-end gap-3 pl-6">
+          <button
+            type="button"
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-[45px] items-center justify-center gap-2 rounded-full bg-btn-dark px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink"
+          >
+            <Image src="/icons/bag.svg" alt="" width={20} height={20} />
+            Add to cart
+          </button>
+          <a
+            href="#"
+            onClick={(e) => e.stopPropagation()}
+            className="group/link flex h-[45px] items-center justify-center gap-1 rounded-full border border-line text-[15px] font-medium text-ink transition-colors hover:bg-white"
+          >
+            View details
+            <Image
+              src="/icons/chevron-dark.svg"
+              alt=""
+              width={20}
+              height={20}
+              className="transition-transform group-hover/link:translate-x-0.5"
+            />
+          </a>
+          <p className="text-center text-[12px] leading-[1.3] text-ink/60">Free shipping on U.S orders over $50</p>
+        </div>
       </div>
     </article>
   );
