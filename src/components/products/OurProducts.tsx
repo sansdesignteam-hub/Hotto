@@ -190,6 +190,7 @@ export function OurProducts() {
                     index={i}
                     open={openKey === key}
                     onToggle={() => setOpenKey((k) => (k === key ? null : key))}
+                    duplicate={c !== 1}
                   />
                 </li>
               );

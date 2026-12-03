@@ -34,6 +34,8 @@ type Props = {
   index: number;
   open: boolean;
   onToggle: () => void;
+  /** Salinan untuk deretan tanpa ujung: disembunyikan dari screen reader & urutan Tab. */
+  duplicate?: boolean;
 };
 
 /**
@@ -41,7 +43,8 @@ type Props = {
  * atau saat di-tap (perangkat sentuh): card melebar, gambar membesar, dan panel
  * aksi muncul di kanan. Lihat `.product-card` di globals.css.
  */
-export function ProductCard({ product, index, open, onToggle }: Props) {
+export function ProductCard({ product, index, open, onToggle, duplicate = false }: Props) {
+  const tab = duplicate ? -1 : undefined;
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.3 });
   // Desktop: jeda 100 ms berurutan kiri → kanan. Mobile: tiap card muncul sendiri.
   const delay = { "--stagger": `${index * 100}ms` } as CSSProperties;
@@ -80,6 +83,7 @@ export function ProductCard({ product, index, open, onToggle }: Props) {
         <div className="card-extra-inner flex h-full w-[190px] flex-col justify-end gap-3 pl-6">
           <button
             type="button"
+            tabIndex={tab}
             onClick={(e) => e.stopPropagation()}
             className="flex h-[45px] items-center justify-center gap-2 rounded-full bg-btn-dark px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink"
           >
@@ -88,6 +92,7 @@ export function ProductCard({ product, index, open, onToggle }: Props) {
           </button>
           <a
             href="#"
+            tabIndex={tab}
             onClick={(e) => e.stopPropagation()}
             className="group/link flex h-[45px] items-center justify-center gap-1 rounded-full border border-line text-[15px] font-medium text-ink transition-colors hover:bg-white"
           >
