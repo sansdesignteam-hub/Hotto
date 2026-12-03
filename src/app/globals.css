@@ -28,6 +28,8 @@
   --color-card-line: #e5e5e5;
   --color-burst-ink: #586b0b;
   --color-soft-gray: #838383;
+  /* Footer */
+  --color-pine: #06330c;
   --shadow-soft: 4px 8px 30px 0 rgb(183 183 183 / 0.25);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -451,6 +453,30 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 }
 .matcha-cursor[data-mode="media"] .matcha-cursor-label { opacity: 1; transform: none; transition-delay: 80ms; }
 
+
+/* ───────────────────────── Footer ─────────────────────────
+   Baris teks naik dari balik masker, wordmark naik per huruf, tautan berguling saat hover. */
+.ft-mask { display: inline-flex; overflow: clip; overflow-clip-margin: 2px; vertical-align: top; }
+.ft-text {
+  display: inline-flex; transform: translateY(105%);
+  transition: transform 900ms var(--ease-out-expo) var(--d, 0ms);
+}
+[data-inview="true"] .ft-text { transform: none; }
+.ft-link { position: relative; flex-direction: column; height: 1.5em; }
+.ft-roll-a, .ft-roll-b { display: block; transition: transform 550ms var(--ease-out-expo); }
+.ft-roll-b { position: absolute; left: 0; top: 100%; color: var(--color-lime); }
+.ft-link:hover .ft-roll-a, .ft-link:hover .ft-roll-b,
+.ft-link:focus-visible .ft-roll-a, .ft-link:focus-visible .ft-roll-b { transform: translateY(-100%); }
+.ft-link:focus-visible { outline: none; }
+.ft-mask:has(.ft-link:focus-visible) { outline: 1px solid var(--color-lime); outline-offset: 3px; border-radius: 2px; }
+.ft-letter {
+  transform: translateY(45%);
+  transition: transform 1400ms var(--ease-out-expo) var(--d, 0ms);
+}
+[data-inview="true"] .ft-letter { transform: none; }
+.ft-pop { opacity: 0; transform: scale(0.6); transition: opacity 400ms ease-out var(--d), transform 700ms var(--ease-out-expo) var(--d); }
+[data-inview="true"] .ft-pop { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,
@@ -460,6 +486,8 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   .burst, .burst-spin, .burst-bob { animation: none !important; }
   .burst { opacity: 1; }
   .testimonial-track, .testimonial-slide { transition: none !important; }
+  .ft-text, .ft-letter, .ft-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ft-roll-a, .ft-roll-b { transition: none !important; }
   .qf-word { color: rgb(0 0 0) !important; transition: none !important; }
   .pill, .avatar-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
   .sticker-pop { opacity: 1; }

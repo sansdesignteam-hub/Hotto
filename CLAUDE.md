@@ -20,10 +20,12 @@ src/
     products/     OurProducts (judul, carousel), ProductCard
     feature/      Feature, FeatureCard, Sticker, DraggableCard
     wellness/     Wellness (judul, foto besar + stiker, bento), QuoteFill
+    footer/       Footer (kolom tautan, sosial, wordmark HOTTO per huruf)
     ui/           CroppedImage (crop gambar ala Figma), useInView, InView, RiseReveal
   data/products.ts  data produk + crop kemasan
   data/feature.ts   teks, harga & foto kartu section Feature
   data/wellness.ts  teks, foto & testimoni section Wellness
+  data/footer.ts    tautan, sosial, batas huruf wordmark footer
 ```
 
 ## Section
@@ -33,6 +35,7 @@ src/
 | Our Products | `4:166` (1440×637) | judul, 3 produk dengan garis pemisah, panah carousel |
 | Wellness | `20:101` (1440×2156) | judul hijau di latar mint, foto besar wanita minum matcha + stiker starburst "Yummy!", bento: kartu wellness (daun teh), kartu lifestyle (latte + 3 pil manfaat), kartu testimoni |
 | Feature | `16:55` (1440×1039) | label + judul + deskripsi, 2 stiker (Pure Harmony / Calm Essence), foto latar whisk matcha (dibalik horizontal, pudar putih di atas), 2 kartu produk mengambang dengan harga & tombol Detail Product |
+| Footer | `24:206` (1440×499) | latar `pine` #06330C, 5 kolom (tautan, alamat, kontak), ikon sosial, Privacy / © Hotto 2026 / Terms, wordmark "HOTTO" 8% di belakang |
 
 ## Token desain (dari Figma)
 - Font: **Inter Tight** (Regular/Medium) untuk semua teks; **Fira Code** hanya untuk banner promo.
@@ -123,6 +126,11 @@ titik hijau tua yang mengikuti dengan jeda & memanjang ke arah gerak → cincin 
 link/tombol → lingkaran lime di atas elemen ber-`data-cursor`. Isi atribut = label (`"Roll"` kemasan hero, `"Drag"`
 kartu Feature & testimoni), kosong = lingkaran lime kecil tanpa label (foto produk & Wellness). Hilang di input teks,
 mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `data-cursor`.
+
+**Footer** (animasi teks saja): saat footer terlihat, tiap baris teks naik dari balik masker (`.ft-mask`/`.ft-text`,
+jeda per kolom 70 ms + per baris 55 ms); wordmark HOTTO (PNG dari Figma) dipotong per huruf dengan `clip-path`
+(batas di `data/footer.ts`) dan naik bergantian; tautan "berguling" saat hover (salinan lime masuk dari bawah).
+Tautan footer masih `#` dan email `hello@sansbrothers.com` sesuai desain — ganti dengan data asli.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.

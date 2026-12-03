@@ -1,0 +1,101 @@
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
+import { InView } from "@/components/ui/InView";
+import { footerColumns, socials, wordmarkLetters } from "@/data/footer";
+
+/**
+ * Teks yang naik dari balik garis (masker) saat footer terlihat.
+ * Tautan: saat hover teks "berguling" ke atas dan salinannya masuk dari bawah.
+ */
+function Line({ children, delay, href }: { children: string; delay: number; href?: string }) {
+  const style = { "--d": `${delay}ms` } as CSSProperties;
+  const text: ReactNode = href ? (
+    <>
+      <span className="ft-roll-a">{children}</span>
+      <span aria-hidden className="ft-roll-b">{children}</span>
+    </>
+  ) : (
+    children
+  );
+  return (
+    <span className="ft-mask" style={style}>
+      {href ? (
+        <a href={href} className="ft-text ft-link">
+          {text}
+        </a>
+      ) : (
+        <span className="ft-text">{text}</span>
+      )}
+    </span>
+  );
+}
+
+/** Footer (Figma 24:206). Animasi teks: baris naik bergantian, wordmark naik per huruf, tautan berguling saat hover. */
+export function Footer() {
+  return (
+    <footer className="relative overflow-clip bg-pine text-[16px] leading-[1.5] text-white">
+      <InView threshold={0.2} className="relative flex flex-col gap-12 px-5 pt-16 pb-[26vw] sm:px-10 lg:gap-[60px] lg:px-[80px] lg:pt-[80px] lg:pb-[60px]">
+        {/* Wordmark "HOTTO" di belakang, 8%, dipotong per huruf */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[calc(100%-30vw)] aspect-[1826/562] w-[min(126.8vw,1826px)] -translate-x-1/2 opacity-8 lg:top-[142.57px]"
+        >
+          {wordmarkLetters.map(([l, r], i) => (
+            <span
+              key={i}
+              className="ft-letter absolute inset-0"
+              style={{ clipPath: `inset(0 ${100 - r}% 0 ${l}%)`, "--d": `${200 + i * 90}ms` } as CSSProperties}
+            >
+              <Image src="/images/footer-wordmark.png" alt="" fill sizes="(min-width: 1024px) 1826px, 127vw" className="object-cover" />
+            </span>
+          ))}
+        </div>
+
+        <div className="relative flex flex-col gap-10 lg:h-[275px] lg:gap-[10px]">
+          <nav aria-label="Footer" className="grid flex-1 grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0">
+            {footerColumns.map((col, c) => (
+              <ul
+                key={c}
+                className={`flex flex-col gap-2 ${["lg:w-[239px]", "lg:w-[239px]", "lg:w-[246px]", "lg:w-[239px]", "lg:w-[198px]"][c]} ${c >= 3 ? "col-span-2 sm:col-span-1" : ""}`}
+              >
+                {col.map((item, r) => (
+                  <li key={item.label}>
+                    <Line href={item.href} delay={c * 70 + r * 55}>
+                      {item.label}
+                    </Line>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </nav>
+
+          <ul aria-label="Social media" className="flex items-center gap-[17.391px] lg:justify-end">
+            {socials.map((s, i) => (
+              <li key={s.name} className="ft-pop" style={{ "--d": `${450 + i * 70}ms` } as CSSProperties}>
+                <a
+                  href={s.href}
+                  aria-label={s.name}
+                  className="flex size-[36.957px] items-center justify-center rounded-[8px] bg-white transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5"
+                >
+                  <Image src={s.icon} alt="" width={s.w} height={s.h} className={s.boxed ? "size-full" : undefined} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="relative flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Line href="#" delay={520}>Privacy Policy</Line>
+          <span className="ft-mask sm:order-none" style={{ "--d": "580ms" } as CSSProperties}>
+            <span className="ft-text flex items-center gap-1">
+              All right reserved
+              <Image src="/icons/copyright.svg" alt="©" width={20} height={20} />
+              Hotto 2026
+            </span>
+          </span>
+          <Line href="#" delay={640}>Term of service</Line>
+        </div>
+      </InView>
+    </footer>
+  );
+}
