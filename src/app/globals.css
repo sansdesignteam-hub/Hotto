@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Design tokens — diambil dari Figma "Hero Section - Product" (4:108). */
+@theme {
+  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-page: #f6f6f6;
+  --color-btn-dark: #262626;
+  --color-lime: #e0f490;
+  --color-lime-glow: #ecf69b;
+  --color-forest: #1e4f38;
+  --color-banner: #d5f3ff;
+  --color-banner-ink: #a31e5e;
+  --color-field: #eeeeee;
+  --color-placeholder: #b9b8b8;
+  --color-pebble: #e7e7df;
+  --color-line: #d9d9d9;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ───────────────────────── Hero: loop background ───────────────────────── */
+
+@keyframes sky-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-3%, -0.6%, 0) scale(1.025); }
+}
+@keyframes grass-sway {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  30%      { transform: skewX(-0.9deg) scaleY(1.006); }
+  65%      { transform: skewX(0.5deg) scaleY(0.997); }
+}
+.anim-sky   { animation: sky-drift 38s ease-in-out infinite alternate; will-change: transform; }
+.anim-grass { animation: grass-sway 7s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform; }
+
+/* ───────────────────────── Hero: intro timeline ─────────────────────────
+   0.15–0.90  headline per baris (baris 2 +120 ms)
+   0.35–1.40  kemasan jatuh: pouch → kaleng → foil
+   0.85–1.45  deskripsi & tombol fade                                       */
+
+@keyframes line-rise {
+  from { transform: translateY(105%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Pouch: jatuh lurus, mendarat mantap dengan sedikit "squash". */
+@keyframes pouch-drop {
+  0%   { transform: translateY(-1100px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4); }
+  78%  { transform: translateY(0) scale(1.012, 0.985); animation-timing-function: ease-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+/* Kaleng: jatuh, satu pantulan kecil. */
+@keyframes tin-drop {
+  0%   { transform: translateY(-1100px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4); }
+  60%  { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  78%  { transform: translateY(-22px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  92%  { transform: translateY(0); animation-timing-function: ease-out; }
+  96%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes tin-tilt {
+  0%   { transform: rotate(-6deg); }
+  60%  { transform: rotate(19deg); }
+  80%  { transform: rotate(13deg); }
+  100% { transform: rotate(15.07deg); }
+}
+/* Foil: ringan, melambat & melayang sebentar sebelum berhenti diagonal. */
+@keyframes foil-drop {
+  0%   { transform: translateY(-1100px); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  70%  { transform: translateY(-18px); animation-timing-function: ease-in-out; }
+  88%  { transform: translateY(3px); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0); }
+}
+@keyframes foil-tilt {
+  0%   { transform: rotate(-28deg); }
+  45%  { transform: rotate(-4deg); }
+  75%  { transform: rotate(-15deg); }
+  100% { transform: rotate(-12.93deg); }
+}
+/* Bayangan menguat saat kemasan menyentuh tanah. */
+@keyframes shadow-land {
+  from { filter: drop-shadow(0 4px 4px rgb(12 30 8 / 0)); }
+  to   { filter: drop-shadow(0 22px 22px rgb(12 30 8 / 0.34)); }
+}
+
+.intro-line   { animation: line-rise 620ms var(--ease-out-expo) both; }
+.intro-fade   { animation: fade-up 520ms var(--ease-out-expo) both; }
+.intro-appear { animation: fade-in 600ms ease-out both; }
+
+.drop-pouch { animation: pouch-drop 560ms both; animation-delay: 350ms; transform-origin: 50% 100%; }
+.drop-tin   { animation: tin-drop 720ms both; animation-delay: 550ms; }
+.tilt-tin   { animation: tin-tilt 720ms ease-out both; animation-delay: 550ms; }
+.drop-foil  { animation: foil-drop 700ms both; animation-delay: 700ms; }
+.tilt-foil  { animation: foil-tilt 700ms ease-out both; animation-delay: 700ms; }
+.land-shadow { animation: shadow-land 420ms ease-out both; }
+.land-pouch { animation-delay: 790ms; }
+.land-tin   { animation-delay: 980ms; }
+.land-foil  { animation-delay: 1250ms; }
+
+/* ───────────────────────── Scroll reveal (Our Products) ───────────────────────── */
+
+.reveal-mask { transform: translateY(105%); opacity: 0; transition: transform 700ms var(--ease-out-expo), opacity 700ms var(--ease-out-expo); }
+.reveal-line { transform: scaleX(0); transform-origin: 0 50%; transition: transform 900ms var(--ease-out-expo) 150ms; }
+.reveal-up   { transform: translateY(var(--reveal-y, 20px)); opacity: 0; transition: transform 700ms var(--ease-out-expo), opacity 600ms ease-out; transition-delay: var(--reveal-delay, 0ms); }
+
+[data-inview="true"] .reveal-mask,
+[data-inview="true"] .reveal-up { transform: none; opacity: 1; }
+[data-inview="true"] .reveal-line { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-sky, .anim-grass,
+  .intro-line, .intro-fade, .intro-appear,
+  .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil, .land-shadow { animation: none !important; }
+  .tilt-tin  { transform: rotate(15.07deg); }
+  .tilt-foil { transform: rotate(-12.93deg); }
+  .land-shadow { filter: drop-shadow(0 22px 22px rgb(12 30 8 / 0.34)); }
+  .reveal-mask, .reveal-line, .reveal-up { transform: none !important; opacity: 1 !important; transition: none !important; }
+}

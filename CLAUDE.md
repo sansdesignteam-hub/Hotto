@@ -5,6 +5,23 @@ Implementasi kode dari desain Figma **Hero Section - Product**.
 - Figma file key: `KiF53OyhdsDOvxvC3LEMkv`
 - Frame utama: `4:108` (Hero Section - Product, 1440×1615)
 
+## Stack
+- Next.js 16 (App Router) + TypeScript, Tailwind CSS v4 (token di `src/app/globals.css` lewat `@theme`).
+- Font self-hosted lewat `@fontsource-variable/inter-tight` & `@fontsource/fira-code` (tanpa next/font/google).
+- Animasi murni CSS (keyframes + IntersectionObserver), tanpa library animasi.
+- Aset dari Figma ada di `public/images` (foto, kemasan, logo) dan `public/icons` (SVG).
+
+## Struktur
+```
+src/
+  app/            layout, page, globals.css (token + semua keyframes)
+  components/
+    hero/         Hero, SiteHeader, HeroPackages, ScrollDownButton
+    products/     OurProducts (judul, carousel), ProductCard
+    ui/           CroppedImage (crop gambar ala Figma), useInView
+  data/products.ts  data produk + crop kemasan
+```
+
 ## Section
 | Section | Node | Isi |
 |---|---|---|
@@ -31,3 +48,20 @@ Implementasi kode dari desain Figma **Hero Section - Product**.
 
 ## Interaktif
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
+
+## Motion
+**Hero (sekali saat load)**
+| Waktu | Yang terjadi |
+|---|---|
+| sejak awal | loop: langit bergeser pelan (`.anim-sky`), rumput bergoyang (`.anim-grass`) |
+| 0,15–0,9 s | headline per baris naik dari balik mask, baris 2 +120 ms |
+| 0,35–1,4 s | kemasan jatuh: pouch (mantap) → kaleng (1 pantulan, rotasi) → foil (melayang, berhenti diagonal) |
+| 0,85–1,45 s | deskripsi & tombol fade; drop-shadow kemasan menguat saat mendarat |
+
+**Our Products (saat di-scroll)**: judul naik dari mask, garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
+muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
+
+Semua animasi dimatikan saat `prefers-reduced-motion: reduce`.
+
+Catatan teknis: kelas animasi di `globals.css` berada di luar `@layer`, jadi utility Tailwind seperti
+`[animation-delay:…]` kalah. Atur delay lewat `style` inline atau kelas CSS tersendiri.
