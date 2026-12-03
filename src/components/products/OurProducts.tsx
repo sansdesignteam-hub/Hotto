@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { products } from "@/data/products";
 import { useInView } from "@/components/ui/useInView";
 import { ProductCard } from "./ProductCard";
-import { BlockReveal } from "@/components/ui/BlockReveal";
+import { SettleText } from "@/components/ui/SettleText";
 import { TitleBackdrop, backdropVariants, type BackdropVariant } from "./TitleBackdrop";
 
 export function OurProducts() {
@@ -13,8 +13,8 @@ export function OurProducts() {
   const trackRef = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
-  // Variasi latar judul untuk eksplorasi: ?bg=mist | marquee | powder (default: mist).
-  const [backdrop, setBackdrop] = useState<BackdropVariant>("mist");
+  // Latar judul opsional untuk eksplorasi: ?bg=marquee | powder (default: tanpa latar).
+  const [backdrop, setBackdrop] = useState<BackdropVariant | null>(null);
 
   useEffect(() => {
     const bg = new URLSearchParams(window.location.search).get("bg") as BackdropVariant | null;
@@ -56,11 +56,9 @@ export function OurProducts() {
     >
       {/* Judul + garis pemisah */}
       <div ref={titleRef} data-inview={titleInView} className="relative isolate w-full overflow-hidden px-5 py-8 sm:px-[60px] sm:py-10">
-        <TitleBackdrop variant={backdrop} />
+        {backdrop && <TitleBackdrop variant={backdrop} />}
         <h2 className="flex text-[44px] leading-none tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[70px]">
-          <BlockReveal lead="var(--color-forest)" accent="var(--color-lime)">
-            Our Products
-          </BlockReveal>
+          <SettleText text="Our Products" stagger={30} />
         </h2>
         <span aria-hidden className="reveal-line absolute inset-x-0 bottom-0 h-px bg-line" />
       </div>

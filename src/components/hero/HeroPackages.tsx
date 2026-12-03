@@ -55,7 +55,7 @@ export function HeroPackages() {
         <div ref={tinRoll} className="roll absolute inset-0">
           <div className="follow float-tin absolute inset-0 flex items-center justify-center [--depth:10px]">
             <div className="tilt-tin relative h-[83.29%] w-[79.79%]">
-              <CroppedImage {...packages.tin} sizes={sizes} eager className={`land-shadow land-tin ${grab}`} />
+              <CroppedImage {...packages.tin} sizes={sizes} eager className={grab} />
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function HeroPackages() {
       <div className="drop-pouch absolute left-[28.39%] top-[-0.59%] h-[77.57%] w-[48.95%]">
         <div ref={pouchRoll} className="roll absolute inset-0">
           <div className="follow float-pouch absolute inset-0 [--depth:16px]">
-            <CroppedImage {...packages.pouch} sizes={sizes} eager className={`land-shadow land-pouch ${grab}`} />
+            <CroppedImage {...packages.pouch} sizes={sizes} eager className={grab} />
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ export function HeroPackages() {
         <div ref={foilRoll} className="roll absolute inset-0">
           <div className="follow float-foil absolute inset-0 flex items-center justify-center [--depth:26px]">
             <div className="tilt-foil relative h-[61.17%] w-[95.19%]">
-              <CroppedImage {...packages.foil} sizes={sizes} eager className={`land-shadow land-foil ${grab}`} />
+              <CroppedImage {...packages.foil} sizes={sizes} eager className={grab} />
             </div>
           </div>
         </div>

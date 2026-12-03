@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-export type BackdropVariant = "mist" | "marquee" | "powder";
-export const backdropVariants: BackdropVariant[] = ["mist", "marquee", "powder"];
+export type BackdropVariant = "marquee" | "powder";
+export const backdropVariants: BackdropVariant[] = ["marquee", "powder"];
 
 /**
- * Latar beranimasi di belakang judul "Our Products". Tiga variasi untuk dieksplorasi:
- *   mist    — kabut matcha lembut yang bergeser pelan
+ * Latar beranimasi di belakang judul "Our Products". Dua variasi untuk dieksplorasi:
  *   marquee — teks raksasa bergaris tipis berjalan pelan
  *   powder  — butiran matcha melayang naik
  * Animasi dijeda saat tidak terlihat di layar.
@@ -26,20 +25,9 @@ export function TitleBackdrop({ variant }: { variant: BackdropVariant }) {
 
   return (
     <div ref={ref} aria-hidden data-paused={!visible} className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {variant === "mist" && <Mist />}
       {variant === "marquee" && <Marquee />}
       {variant === "powder" && <Powder />}
     </div>
-  );
-}
-
-function Mist() {
-  return (
-    <>
-      <span className="mist-blob mist-a left-[30%] top-1/2 size-[560px] -translate-y-1/2 bg-[radial-gradient(closest-side,var(--color-lime),transparent)] opacity-80" />
-      <span className="mist-blob mist-b left-[55%] top-1/2 size-[480px] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(30_79_56/0.22),transparent)]" />
-      <span className="mist-blob mist-c left-[75%] top-1/2 size-[520px] -translate-y-1/2 bg-[radial-gradient(closest-side,var(--color-banner),transparent)]" />
-    </>
   );
 }
 

@@ -58,43 +58,31 @@ body {
   }
 }
 
-/* ───────────────────────── Block reveal (headline & judul section) ─────────────────────────
-   Per baris: balok lead tumbuh dari kiri → balok aksen menyusul → keduanya menyusut ke kanan.
-   Teks muncul tepat saat tertutup balok. Lihat components/ui/BlockReveal.tsx. */
+/* ───────────────────────── Settle (headline & judul section) ─────────────────────────
+   Huruf demi huruf turun pelan dari buram & sedikit miring, lalu mengendap tajam.
+   Lihat components/ui/SettleText.tsx. */
 
-.headline-gradient {
-  background-image: linear-gradient(90deg, #fff, var(--color-lime-glow));
+@keyframes settle {
+  0%   { opacity: 0; filter: blur(10px); transform: translate3d(0, -0.32em, 0) rotate(-8deg) scale(1.12); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+.settle-char {
+  display: inline-block;
+  animation: settle 900ms var(--ease-out-expo) both;
+  transform-origin: 50% 80%;
+}
+.settle-gradient {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-@keyframes br-wipe {
-  0%   { transform: scaleX(0); transform-origin: 0 50%; }
-  45%  { transform: scaleX(1); transform-origin: 0 50%; }
-  55%  { transform: scaleX(1); transform-origin: 100% 50%; }
-  100% { transform: scaleX(0); transform-origin: 100% 50%; }
-}
-@keyframes br-text-in {
-  0%, 49% { opacity: 0; }
-  50%, 100% { opacity: 1; }
-}
-.br-block {
-  position: absolute;
-  inset: -0.04em -0.06em -0.14em;
-  transform: scaleX(0);
-  pointer-events: none;
-}
-.br-lead   { background: var(--br-lead); animation: br-wipe 820ms cubic-bezier(0.77, 0, 0.18, 1) var(--br-delay, 0ms) both; }
-.br-accent { background: var(--br-accent); animation: br-wipe 820ms cubic-bezier(0.77, 0, 0.18, 1) calc(var(--br-delay, 0ms) + 130ms) both; }
-.br-text   { animation: br-text-in 820ms linear var(--br-delay, 0ms) both; }
-
 /* Di section yang di-scroll: tunggu sampai masuk layar. */
-[data-inview="false"] .br-block,
-[data-inview="false"] .br-text { animation-play-state: paused; }
+[data-inview="false"] .settle-char { animation-play-state: paused; }
 
 /* ───────────────────────── Hero: intro timeline ─────────────────────────
-   0.15–1.10  headline per baris dengan block reveal (baris 2 +120 ms)
+   0.15–1.40  headline huruf demi huruf "settle" (baris 2 +120 ms)
    0.35–2.35  kemasan turun lembut: pouch → kaleng → foil
    0.85–1.45  deskripsi & tombol fade
    setelah mendarat: kemasan melayang halus & mengikuti mouse            */
@@ -143,11 +131,6 @@ body {
   70%  { transform: rotate(-16deg); }
   100% { transform: rotate(-12.93deg); }
 }
-/* Bayangan menguat saat kemasan menyentuh tanah. */
-@keyframes shadow-land {
-  from { filter: drop-shadow(0 4px 4px rgb(12 30 8 / 0)); }
-  to   { filter: drop-shadow(0 22px 22px rgb(12 30 8 / 0.34)); }
-}
 /* Melayang halus setelah mendarat (properti `translate`, terpisah dari transform mouse). */
 @keyframes float {
   0%, 100% { translate: 0 0; }
@@ -162,10 +145,6 @@ body {
 .tilt-tin   { animation: tin-tilt 1300ms ease-out both; animation-delay: 600ms; }
 .drop-foil  { animation: foil-drop 1500ms both; animation-delay: 850ms; }
 .tilt-foil  { animation: foil-tilt 1500ms ease-out both; animation-delay: 850ms; }
-.land-shadow { animation: shadow-land 600ms ease-out both; }
-.land-pouch { animation-delay: 1150ms; }
-.land-tin   { animation-delay: 1400ms; }
-.land-foil  { animation-delay: 1950ms; }
 
 /* Ikut mouse: tiap kemasan bergeser sesuai --depth (depan = lebih jauh). */
 .follow {
@@ -196,16 +175,7 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 [data-inview="true"] .reveal-up { transform: none; opacity: 1; }
 [data-inview="true"] .reveal-line { transform: scaleX(1); }
 
-/* ───────────────────────── Our Products: latar judul (3 variasi) ───────────────────────── */
-
-/* A · Mist — kabut matcha lembut yang bergeser pelan */
-@keyframes mist-a { from { transform: translate3d(-12%, -8%, 0) scale(1); }    to { transform: translate3d(18%, 6%, 0) scale(1.15); } }
-@keyframes mist-b { from { transform: translate3d(14%, 8%, 0) scale(1.1); }    to { transform: translate3d(-18%, -6%, 0) scale(0.95); } }
-@keyframes mist-c { from { transform: translate3d(0, 6%, 0) scale(0.9); }      to { transform: translate3d(-16%, -8%, 0) scale(1.1); } }
-.mist-blob { position: absolute; border-radius: 9999px; will-change: transform; }
-.mist-a { animation: mist-a 22s ease-in-out infinite alternate; }
-.mist-b { animation: mist-b 27s ease-in-out infinite alternate; }
-.mist-c { animation: mist-c 19s ease-in-out infinite alternate; }
+/* ───────────────────────── Our Products: latar judul (2 variasi) ───────────────────────── */
 
 /* B · Marquee — teks raksasa bergaris tipis berjalan pelan */
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
@@ -221,21 +191,18 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 }
 .powder-dot { position: absolute; border-radius: 9999px; animation: powder-rise var(--d) ease-in-out var(--delay) infinite; }
 
-[data-paused="true"] .mist-blob,
 [data-paused="true"] .marquee-track,
 [data-paused="true"] .powder-dot { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .br-block, .br-text, .intro-fade, .intro-appear,
-  .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil, .land-shadow,
+  .settle-char, .intro-fade, .intro-appear,
+  .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
-  .mist-blob, .marquee-track, .powder-dot { animation: none !important; }
+  .marquee-track, .powder-dot { animation: none !important; }
   .follow { transform: none !important; transition: none !important; }
-  .br-block { display: none; }
   .tilt-tin  { transform: rotate(15.07deg); }
   .tilt-foil { transform: rotate(-12.93deg); }
-  .land-shadow { filter: drop-shadow(0 22px 22px rgb(12 30 8 / 0.34)); }
   .powder-dot { opacity: var(--o); }
   .reveal-line, .reveal-up { transform: none !important; opacity: 1 !important; transition: none !important; }
 }

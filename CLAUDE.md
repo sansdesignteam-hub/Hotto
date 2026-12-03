@@ -56,9 +56,9 @@ bawah dan tingginya 69,7% hero (xl) / 56% (lg); rumput `top: calc(100% - min(23.
 **Hero (sekali saat load)**
 | Waktu | Yang terjadi |
 |---|---|
-| 0,15–1,1 s | headline per baris dengan **block reveal** (balok putih → balok lime → menyusut, teks muncul), baris 2 +120 ms |
+| 0,15–1,4 s | headline huruf demi huruf **"settle"**: turun dari buram & sedikit miring lalu mengendap tajam (24 ms/huruf), baris 2 +120 ms |
 | 0,35–2,35 s | kemasan turun lembut: pouch (mantap) → kaleng (1 pantulan pelan) → foil (melayang lebih lama) |
-| 0,85–1,45 s | deskripsi & tombol fade; drop-shadow kemasan menguat saat mendarat |
+| 0,85–1,45 s | deskripsi & tombol fade |
 | setelah mendarat | kemasan melayang halus (`.float-*`) & ikut gerak mouse sesuai kedalaman (`.follow`, desktop) |
 | interaksi | kemasan bisa **ditarik & digulingkan** dengan kursor (`useRollDrag`): rotasi = jarak / radius, dilepas → terlempar lalu kembali dengan pegas. Mouse/pen saja, sentuhan tetap untuk scroll |
 
@@ -70,13 +70,13 @@ Background (langit & rumput) **diam** — tidak ada loop. Satu-satunya gerak lat
 **Parallax saat scroll** (CSS scroll-driven, `.px-*` + `view-timeline: --hero`): langit paling lambat, teks naik & memudar,
 kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` tampil statis.
 
-**Our Products (saat di-scroll)**: judul dengan block reveal (balok hijau tua → lime), garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
+**Our Products (saat di-scroll)**: judul dengan efek "settle", garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
 muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
 
 **Latar judul Our Products** (`TitleBackdrop`), 3 variasi eksplorasi lewat URL `?bg=`:
 `mist` (default, kabut matcha), `marquee` (teks raksasa bergaris), `powder` (butiran matcha melayang).
 
-Block reveal = `components/ui/BlockReveal.tsx` (warna balok lewat prop `lead`/`accent`); gradasi teks headline statis sesuai Figma.
+Efek teks = `components/ui/SettleText.tsx`; gradasi headline dibagi per huruf (statis, sesuai Figma). Kemasan tanpa drop-shadow.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.
