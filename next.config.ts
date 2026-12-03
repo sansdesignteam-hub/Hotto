@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF dulu (paling kecil), WebP sebagai cadangan.
     formats: ["image/avif", "image/webp"],
-    // 90 khusus foto latar Feature (sumbernya kecil, jangan dikompres berat)
-    qualities: [75, 90],
   },
   turbopack: {
     rules: {

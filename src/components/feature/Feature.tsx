@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import { feature } from "@/data/feature";
 import { InView } from "@/components/ui/InView";
@@ -15,20 +15,22 @@ import { DraggableCard } from "./DraggableCard";
  */
 export function Feature() {
   const [tinCard, pouchCard] = feature.cards;
+  // Foto latar HD (sumber 2732×4096, dipertajam ringan) — art direction per ukuran layar.
+  const bgCommon = { alt: "", fill: true, sizes: "100vw" } as const;
+  const bgWide = getImageProps({ ...bgCommon, src: "/images/feature-bg-wide.jpg" }).props.srcSet;
+  const bgTall = getImageProps({ ...bgCommon, src: "/images/feature-bg-tall.jpg" }).props;
 
   return (
     <section id="feature" className="feature-timeline relative isolate overflow-clip bg-white pb-16 lg:pb-0">
       {/* Foto latar (dibalik horizontal sesuai Figma) + pudar putih di atasnya */}
       <div className="absolute inset-x-[-7px] bottom-0 top-[400px] -z-10 sm:top-[380px] lg:top-[113px]">
         <div className="feature-bg absolute inset-0">
-          <Image
-            src="/images/feature-bg.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            quality={90}
-            className="-scale-x-100 object-cover"
-          />
+          {/* Desktop: potongan tengah persegi (bagian yang terlihat); mobile/tablet: potret penuh */}
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={bgWide} sizes="100vw" />
+            {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" ada di props dari getImageProps */}
+            <img {...bgTall} className="-scale-x-100 object-cover" />
+          </picture>
         </div>
         <div
           aria-hidden

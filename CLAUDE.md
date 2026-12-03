@@ -92,7 +92,7 @@ berlawanan arah; hover: membesar) → kartu naik. **Kartu bisa ditarik** ke mana
 posisi baru (`DraggableCard`, desktop mouse/pen ≥ 1024px): mulai setelah geser > 4px (klik tombol tetap jalan, klik
 setelah tarikan dibatalkan), miring mengikuti arah, dilepas → meluncur dengan inersia, tertahan lembut di tepi section;
 kartu terakhir disentuh di depan. Kembali ke posisi awal bila layar mengecil ke layout mobile. Scroll: foto latar
-bergeser ±1,4% & scale 1.03 (lebih lambat dari halaman; pembesaran dijaga minimal karena sumber foto hanya 867 px — ganti dengan foto ≥ 2900 px bila ada, kualitas 90), kartu kiri ±40px & kanan ±110px (kedalaman, lg+). Hover kartu: terangkat
+bergeser ±3% & scale 1.07 (lebih lambat dari halaman). Foto latar HD dari Figma (2732×4096, dipertajam ringan): `feature-bg-wide.jpg` (potongan tengah 2732² untuk ≥ 1024px) dan `feature-bg-tall.jpg` (potret 1600 px untuk layar kecil) lewat `<picture>` + `getImageProps`. Ganti nama file bila isinya diganti — cache optimizer gambar memakai URL, kartu kiri ±40px & kanan ±110px (kedalaman, lg+). Hover kartu: terangkat
 8px + bayangan, foto zoom 1.05, tombol terisi hitam dari bawah dan panah muncul. Font Helvetica Neue & Cascadia Code
 di Figma diganti Inter Tight & Fira Code (konsisten dengan section lain). Harga per-kg kartu kiri ditulis
 `€1.833,33/Kg` (di Figma `€1,833,33/Kg`, kemungkinan salah ketik); ukuran teks per-kg disamakan 16px.
