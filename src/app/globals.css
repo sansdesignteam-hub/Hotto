@@ -2,8 +2,8 @@
 
 /* Design tokens — diambil dari Figma "Hero Section - Product" (4:108). */
 @theme {
-  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, monospace;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, monospace;
 
   --color-ink: #0a0a0a;
   --color-page: #f6f6f6;
@@ -45,6 +45,35 @@ body {
 }
 .anim-sky   { animation: sky-drift 38s ease-in-out infinite alternate; will-change: transform; }
 .anim-grass { animation: grass-sway 7s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform; }
+
+/* Loop dijeda saat hero tidak terlihat (hemat baterai) — lihat HeroMotionGate. */
+[data-offscreen="true"] .anim-sky,
+[data-offscreen="true"] .anim-grass { animation-play-state: paused; }
+
+/* ───────────────────────── Hero: parallax saat scroll ─────────────────────────
+   Scroll-driven animation (jalan di compositor, tanpa JS). Browser yang belum
+   mendukung cukup tampil statis. Kedalaman: langit paling lambat, rumput paling cepat. */
+
+@keyframes px-sky      { to { transform: translate3d(0, 22%, 0); } }
+@keyframes px-text     { to { transform: translate3d(0, -60px, 0); opacity: 0.2; } }
+@keyframes px-packages { to { transform: translate3d(0, -90px, 0); } }
+@keyframes px-grass    { to { transform: translate3d(0, calc(-1 * min(150px, 18vw)), 0); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-timeline { view-timeline: --hero block; }
+    .px-sky, .px-text, .px-packages, .px-grass {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .px-sky      { animation-name: px-sky; }
+    .px-text     { animation-name: px-text; }
+    .px-packages { animation-name: px-packages; }
+    .px-grass    { animation-name: px-grass; }
+  }
+}
 
 /* ───────────────────────── Hero: intro timeline ─────────────────────────
    0.15–0.90  headline per baris (baris 2 +120 ms)

@@ -2,23 +2,27 @@ import Image from "next/image";
 import { SiteHeader } from "./SiteHeader";
 import { HeroPackages } from "./HeroPackages";
 import { ScrollDownButton } from "./ScrollDownButton";
+import { HeroMotionGate } from "./HeroMotionGate";
 
 const headlineLines = ["Premium Matcha,", "Perfectly Crafted"];
 
 export function Hero() {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-white lg:block lg:h-[978px]">
+    <HeroMotionGate className="hero-timeline relative isolate flex flex-col overflow-hidden bg-white lg:block lg:h-[978px]">
       {/* ── Background loop: langit (awan bergeser pelan) ── */}
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="anim-sky absolute left-[-5.23%] top-0 h-[132.56%] w-[110.46%]">
-          <Image
-            src="/images/sky.jpg"
-            alt=""
-            fill
-            preload
-            sizes="110vw"
-            className="object-cover"
-          />
+        <div className="px-sky absolute inset-0">
+          <div className="anim-sky absolute left-[-5.23%] top-0 h-[132.56%] w-[110.46%]">
+            <Image
+              src="/images/sky.jpg"
+              alt=""
+              fill
+              preload
+              fetchPriority="high"
+              sizes="110vw"
+              className="object-cover"
+            />
+          </div>
         </div>
         <div className="absolute inset-0 bg-black/[0.06]" />
       </div>
@@ -26,11 +30,11 @@ export function Hero() {
       <SiteHeader />
 
       {/* ── Teks ── */}
-      <div className="relative z-30 order-1 mx-auto flex w-full max-w-[625px] flex-col items-center gap-6 px-5 pt-[160px] text-center sm:pt-[190px] lg:absolute lg:left-[max(24px,calc(50%-625px))] lg:top-[calc(50%+17.5px)] lg:mx-0 lg:w-[520px] lg:-translate-y-1/2 lg:px-0 lg:pt-0 xl:w-[625px]">
+      <div className="px-text relative z-30 order-1 mx-auto flex w-full max-w-[625px] flex-col items-center gap-6 px-5 pt-[160px] text-center sm:pt-[190px] lg:absolute lg:left-[max(24px,calc(50%-625px))] lg:top-[calc(50%+17.5px)] lg:mx-0 lg:w-[520px] lg:-translate-y-1/2 lg:px-0 lg:pt-0 xl:w-[625px]">
         <div className="flex w-full flex-col items-center gap-4">
           <a
             href="#products"
-            className="intro-fade group flex items-center gap-3 rounded-full border border-white/30 py-1 pl-1 pr-2 sm:gap-4"
+            className="intro-fade group flex items-center gap-3 whitespace-nowrap rounded-full border border-white/30 py-1 pl-1 pr-2 sm:gap-4"
             style={{ animationDelay: "60ms" }}
           >
             <span className="rounded-[10px] bg-lime px-3 py-0.5 text-[12px] font-medium leading-[1.5] text-forest">
@@ -48,7 +52,7 @@ export function Hero() {
             </span>
           </a>
 
-          <h1 className="w-full text-[44px] font-medium leading-none sm:text-[60px] lg:text-[66px] xl:text-[80px]">
+          <h1 className="w-full whitespace-nowrap text-[clamp(34px,11.2vw,44px)] font-medium leading-none sm:text-[60px] lg:text-[66px] xl:text-[80px]">
             {headlineLines.map((line, i) => (
               <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                 <span
@@ -99,20 +103,22 @@ export function Hero() {
       </div>
 
       {/* ── Kemasan ── */}
-      <div className="relative z-10 order-2 mx-auto mt-6 h-[300px] w-[358px] sm:h-[410px] sm:w-[486px] lg:absolute lg:left-[calc(100%-570px)] lg:top-[430px] lg:mx-0 lg:mt-0 lg:h-[532px] lg:w-[558px] xl:left-[calc(50%-16px)] xl:top-[354px] xl:h-[682px] xl:w-[715px]">
+      <div className="px-packages relative z-10 order-2 mx-auto mt-6 h-[300px] w-[358px] sm:h-[410px] sm:w-[486px] lg:absolute lg:left-[calc(100%-570px)] lg:top-[430px] lg:mx-0 lg:mt-0 lg:h-[532px] lg:w-[558px] xl:left-[calc(50%-16px)] xl:top-[354px] xl:h-[682px] xl:w-[715px]">
         <HeroPackages />
       </div>
 
       {/* ── Rumput depan (menutup bagian bawah kemasan) ── */}
       <div
         aria-hidden
-        className="anim-grass pointer-events-none absolute left-[-2%] z-20 aspect-[2880/1256] w-[104%]"
+        className="px-grass pointer-events-none absolute left-[-2%] z-20 aspect-[2880/1256] w-[104%]"
         style={{ top: "calc(100% - 23.9vw)" }}
       >
-        <Image src="/images/grass.png" alt="" fill sizes="104vw" loading="eager" className="object-cover" />
+        <div className="anim-grass absolute inset-0">
+          <Image src="/images/grass.webp" alt="" fill sizes="104vw" loading="eager" fetchPriority="low" className="object-cover" />
+        </div>
       </div>
 
       <ScrollDownButton />
-    </section>
+    </HeroMotionGate>
   );
 }

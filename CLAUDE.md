@@ -7,7 +7,7 @@ Implementasi kode dari desain Figma **Hero Section - Product**.
 
 ## Stack
 - Next.js 16 (App Router) + TypeScript, Tailwind CSS v4 (token di `src/app/globals.css` lewat `@theme`).
-- Font self-hosted lewat `@fontsource-variable/inter-tight` & `@fontsource/fira-code` (tanpa next/font/google).
+- Font lokal di `src/fonts` lewat `next/font/local` (preload + fallback Arial yang disesuaikan). Fira Code tidak di-preload.
 - Animasi murni CSS (keyframes + IntersectionObserver), tanpa library animasi.
 - Aset dari Figma ada di `public/images` (foto, kemasan, logo) dan `public/icons` (SVG).
 
@@ -61,7 +61,18 @@ Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll do
 **Our Products (saat di-scroll)**: judul naik dari mask, garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
 muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
 
+**Parallax saat scroll** (CSS scroll-driven, `.px-*` + `view-timeline: --hero`): langit paling lambat, teks naik & memudar,
+kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` tampil statis.
+
+Loop langit & rumput dijeda saat hero keluar layar (`HeroMotionGate` → `data-offscreen`).
+
 Semua animasi dimatikan saat `prefers-reduced-motion: reduce`.
+
+## Performa (jaga angka ini)
+- Gambar dilayani AVIF → WebP (`next.config.ts`). Langit `fetchPriority="high"` (elemen LCP), rumput `fetchPriority="low"`.
+- Baris headline & pil "Special Order" `whitespace-nowrap`: font fallback lebih lebar dari Inter Tight dan
+  bikin teks terbungkus → layout shift. Jangan dihapus.
+- Ukuran terakhir (lokal, mobile 1,6 Mbps + CPU 4×): LCP ±1,7 dtk, CLS ±0,014, halaman ±440 KB.
 
 Catatan teknis: kelas animasi di `globals.css` berada di luar `@layer`, jadi utility Tailwind seperti
 `[animation-delay:…]` kalah. Atur delay lewat `style` inline atau kelas CSS tersendiri.
