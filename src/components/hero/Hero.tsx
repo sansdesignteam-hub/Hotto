@@ -8,11 +8,11 @@ const headlineLines = ["Premium Matcha,", "Perfectly Crafted"];
 
 export function Hero() {
   return (
-    <HeroMotionGate className="hero-timeline relative isolate flex flex-col overflow-hidden bg-white lg:block lg:h-[978px]">
-      {/* ── Background loop: langit (awan bergeser pelan) ── */}
+    <HeroMotionGate className="hero-timeline relative isolate flex flex-col overflow-hidden bg-white lg:block lg:h-svh lg:max-h-[1000px] lg:min-h-[640px]">
+      {/* ── Background: langit (diam; hanya parallax saat scroll) ── */}
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <div className="px-sky absolute inset-0">
-          <div className="anim-sky absolute left-[-5.23%] top-0 h-[132.56%] w-[110.46%]">
+          <div className="absolute left-[-5.23%] top-0 h-[132.56%] w-[110.46%]">
             <Image
               src="/images/sky.jpg"
               alt=""
@@ -56,7 +56,7 @@ export function Hero() {
             {headlineLines.map((line, i) => (
               <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                 <span
-                  className="intro-line block bg-gradient-to-r from-white to-lime-glow bg-clip-text text-transparent"
+                  className="intro-line headline-gradient block"
                   style={{ animationDelay: `${150 + i * 120}ms` }}
                 >
                   {line}
@@ -102,8 +102,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Kemasan ── */}
-      <div className="px-packages relative z-10 order-2 mx-auto mt-6 h-[300px] w-[358px] sm:h-[410px] sm:w-[486px] lg:absolute lg:left-[calc(100%-570px)] lg:top-[430px] lg:mx-0 lg:mt-0 lg:h-[532px] lg:w-[558px] xl:left-[calc(50%-16px)] xl:top-[354px] xl:h-[682px] xl:w-[715px]">
+      {/* ── Kemasan: kanvas 715×682 menempel di bawah hero, tingginya ikut tinggi hero ── */}
+      <div className="px-packages relative z-10 order-2 mx-auto mt-6 -mb-10 aspect-[715/682] w-[358px] sm:-mb-14 sm:w-[486px] lg:absolute lg:bottom-[-5.9%] lg:right-[2%] lg:mx-0 lg:mb-0 lg:mt-0 lg:h-[56%] lg:w-auto xl:left-[calc(50%+341.5px)] xl:right-auto xl:-translate-x-1/2 xl:h-[69.7%]">
         <HeroPackages />
       </div>
 
@@ -111,11 +111,9 @@ export function Hero() {
       <div
         aria-hidden
         className="px-grass pointer-events-none absolute left-[-2%] z-20 aspect-[2880/1256] w-[104%]"
-        style={{ top: "calc(100% - 23.9vw)" }}
+        style={{ top: "calc(100% - min(23.9vw, 40%))" }}
       >
-        <div className="anim-grass absolute inset-0">
-          <Image src="/images/grass.webp" alt="" fill sizes="104vw" loading="eager" fetchPriority="low" className="object-cover" />
-        </div>
+        <Image src="/images/grass.webp" alt="" fill sizes="104vw" loading="eager" fetchPriority="low" className="object-cover" />
       </div>
 
       <ScrollDownButton />

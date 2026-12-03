@@ -5,12 +5,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { products } from "@/data/products";
 import { useInView } from "@/components/ui/useInView";
 import { ProductCard } from "./ProductCard";
+import { TitleBackdrop, backdropVariants, type BackdropVariant } from "./TitleBackdrop";
 
 export function OurProducts() {
   const [titleRef, titleInView] = useInView<HTMLDivElement>({ threshold: 0.5 });
   const trackRef = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  // Variasi latar judul untuk eksplorasi: ?bg=mist | marquee | powder (default: mist).
+  const [backdrop, setBackdrop] = useState<BackdropVariant>("mist");
+
+  useEffect(() => {
+    const bg = new URLSearchParams(window.location.search).get("bg") as BackdropVariant | null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- nilai URL hanya ada di klien
+    if (bg && backdropVariants.includes(bg)) setBackdrop(bg);
+  }, []);
 
   // Carousel aktif hanya bila deretan produk lebih lebar dari layar (tablet).
   const updateArrows = useCallback(() => {
@@ -45,7 +54,8 @@ export function OurProducts() {
       className="flex scroll-mt-0 flex-col items-center gap-12 overflow-clip bg-white pb-[60px] md:gap-[70px]"
     >
       {/* Judul + garis pemisah */}
-      <div ref={titleRef} data-inview={titleInView} className="relative w-full px-5 py-8 sm:px-[60px] sm:py-10">
+      <div ref={titleRef} data-inview={titleInView} className="relative isolate w-full overflow-hidden px-5 py-8 sm:px-[60px] sm:py-10">
+        <TitleBackdrop variant={backdrop} />
         <h2 className="overflow-hidden pb-[0.08em] text-[44px] leading-none tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[70px]">
           <span className="reveal-mask block">Our Products</span>
         </h2>

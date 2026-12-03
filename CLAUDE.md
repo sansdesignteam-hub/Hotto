@@ -50,23 +50,35 @@ src/
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
 
 ## Motion
+**Tinggi hero** = tinggi layar (`lg:h-svh`, min 640px, maks 1000px). Kanvas kemasan (posisi dalam %) menempel di
+bawah dan tingginya 69,7% hero (xl) / 56% (lg); rumput `top: calc(100% - min(23.9vw, 40%))`.
+
 **Hero (sekali saat load)**
 | Waktu | Yang terjadi |
 |---|---|
-| sejak awal | loop: langit bergeser pelan (`.anim-sky`), rumput bergoyang (`.anim-grass`) |
 | 0,15–0,9 s | headline per baris naik dari balik mask, baris 2 +120 ms |
-| 0,35–1,4 s | kemasan jatuh: pouch (mantap) → kaleng (1 pantulan, rotasi) → foil (melayang, berhenti diagonal) |
+| 0,35–2,35 s | kemasan turun lembut: pouch (mantap) → kaleng (1 pantulan pelan) → foil (melayang lebih lama) |
 | 0,85–1,45 s | deskripsi & tombol fade; drop-shadow kemasan menguat saat mendarat |
+| setelah mendarat | kemasan melayang halus (`.float-*`) & ikut gerak mouse sesuai kedalaman (`.follow`, desktop) |
+| terus-menerus | gradasi headline white ↔ lime bergeser bolak-balik, 10 dtk tiap arah |
 
-**Our Products (saat di-scroll)**: judul naik dari mask, garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
-muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
+Background (langit & rumput) **diam** — tidak ada loop. Satu-satunya gerak latar adalah parallax saat scroll.
 
 **Parallax saat scroll** (CSS scroll-driven, `.px-*` + `view-timeline: --hero`): langit paling lambat, teks naik & memudar,
 kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` tampil statis.
 
-Loop langit & rumput dijeda saat hero keluar layar (`HeroMotionGate` → `data-offscreen`).
+**Our Products (saat di-scroll)**: judul naik dari mask, garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
+muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
 
-Semua animasi dimatikan saat `prefers-reduced-motion: reduce`.
+**Latar judul Our Products** (`TitleBackdrop`), 3 variasi eksplorasi lewat URL `?bg=`:
+`mist` (default, kabut matcha), `marquee` (teks raksasa bergaris), `powder` (butiran matcha melayang).
+
+Loop (gradasi headline, float, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
+`prefers-reduced-motion: reduce`.
+
+Catatan teknis: kelas animasi di `globals.css` berada di luar `@layer`, jadi utility Tailwind seperti
+`[animation-delay:…]` kalah. Atur delay lewat `style` inline atau kelas CSS tersendiri. Utility `translate-*`
+Tailwind v4 memakai properti `translate`, jadi aman digabung dengan animasi `transform`.
 
 ## Performa (jaga angka ini)
 - Gambar dilayani AVIF → WebP (`next.config.ts`). Langit `fetchPriority="high"` (elemen LCP), rumput `fetchPriority="low"`.

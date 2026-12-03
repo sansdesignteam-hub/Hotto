@@ -1,35 +1,71 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { CroppedImage } from "@/components/ui/CroppedImage";
 import { packages } from "@/data/products";
 
 /**
- * Komposisi tiga kemasan di hero. Koordinat memakai kanvas Figma 715×682 (node 4:112),
- * lalu diskalakan per breakpoint. Urutan DOM = urutan tumpukan: kaleng → pouch → foil.
+ * Komposisi tiga kemasan di hero (Figma node 4:112, kanvas 715×682).
+ * Semua posisi dalam persen terhadap kanvas, jadi kanvas bisa diskalakan bebas
+ * (tinggi kanvas mengikuti tinggi hero → pas di layar laptop mana pun).
  *
- * Tiap kemasan punya dua lapis: lapis luar = gerak jatuh (translate),
- * lapis dalam = rotasi (kaleng & foil). Bayangan (drop-shadow) menguat saat kemasan mendarat.
+ * Lapisan per kemasan (luar → dalam):
+ *   drop   — animasi jatuh sekali (transform)
+ *   follow — ikut gerak mouse sesuai kedalaman (transform via --mx/--my) + melayang halus (translate)
+ *   tilt   — rotasi (kaleng & foil)
  */
 export function HeroPackages() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Gerak mengikuti mouse (desktop saja). Menulis CSS var langsung, tanpa re-render.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduce) return;
+
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const sizes = "(min-width: 1280px) 900px, 60vw";
 
   return (
-    <div className="absolute left-0 top-0 h-[682px] w-[715px] origin-top-left scale-[0.5] sm:scale-[0.68] lg:scale-[0.78] xl:scale-100">
-
-      {/* Kaleng */}
-      <div className="drop-tin absolute left-[473px] top-[216px] flex h-[287.9px] w-[271.6px] items-center justify-center">
-        <div className="tilt-tin relative h-[239.8px] w-[216.7px]">
-          <CroppedImage {...packages.tin} sizes={sizes} eager className="land-shadow land-tin" />
+    <div ref={ref} className="absolute inset-0 [--mx:0] [--my:0]">
+      {/* Kaleng (paling belakang) */}
+      <div className="drop-tin absolute left-[66.15%] top-[31.67%] h-[42.21%] w-[37.99%]">
+        <div className="follow float-tin absolute inset-0 flex items-center justify-center [--depth:10px]">
+          <div className="tilt-tin relative h-[83.29%] w-[79.79%]">
+            <CroppedImage {...packages.tin} sizes={sizes} eager className="land-shadow land-tin" />
+          </div>
         </div>
       </div>
 
       {/* Pouch — fokus utama */}
-      <div className="drop-pouch absolute left-[203px] top-[-4px] h-[529px] w-[350px]">
-        <CroppedImage {...packages.pouch} sizes={sizes} eager className="land-shadow land-pouch" />
+      <div className="drop-pouch absolute left-[28.39%] top-[-0.59%] h-[77.57%] w-[48.95%]">
+        <div className="follow float-pouch absolute inset-0 [--depth:16px]">
+          <CroppedImage {...packages.pouch} sizes={sizes} eager className="land-shadow land-pouch" />
+        </div>
       </div>
 
-      {/* Foil — berhenti diagonal di depan pouch */}
-      <div className="drop-foil absolute left-0 top-[365px] flex h-[214px] w-[405.6px] items-center justify-center">
-        <div className="tilt-foil relative h-[130.9px] w-[386.1px]">
-          <CroppedImage {...packages.foil} sizes={sizes} eager className="land-shadow land-foil" />
+      {/* Foil — paling depan, berhenti diagonal */}
+      <div className="drop-foil absolute left-0 top-[53.52%] h-[31.38%] w-[56.73%]">
+        <div className="follow float-foil absolute inset-0 flex items-center justify-center [--depth:26px]">
+          <div className="tilt-foil relative h-[61.17%] w-[95.19%]">
+            <CroppedImage {...packages.foil} sizes={sizes} eager className="land-shadow land-foil" />
+          </div>
         </div>
       </div>
     </div>
