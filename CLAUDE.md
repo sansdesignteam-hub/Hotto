@@ -73,8 +73,8 @@ kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` t
 **Our Products (saat di-scroll)**: judul dengan efek "settle", garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
 muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
 
-**Latar judul Our Products** (`TitleBackdrop`), 3 variasi eksplorasi lewat URL `?bg=`:
-`mist` (default, kabut matcha), `marquee` (teks raksasa bergaris), `powder` (butiran matcha melayang).
+**Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
+(teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).
 
 Efek teks = `components/ui/SettleText.tsx`; gradasi headline dibagi per huruf (statis, sesuai Figma). Kemasan tanpa drop-shadow.
 
