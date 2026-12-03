@@ -3,7 +3,7 @@ import { SiteHeader } from "./SiteHeader";
 import { HeroPackages } from "./HeroPackages";
 import { ScrollDownButton } from "./ScrollDownButton";
 import { HeroMotionGate } from "./HeroMotionGate";
-import { SettleText } from "@/components/ui/SettleText";
+import { RiseReveal } from "@/components/ui/RiseReveal";
 
 const headlineLines = ["Premium Matcha,", "Perfectly Crafted"];
 
@@ -56,9 +56,10 @@ export function Hero() {
           <h1 className="w-full whitespace-nowrap text-[clamp(34px,11.2vw,44px)] font-medium leading-none sm:text-[60px] lg:text-[66px] xl:text-[80px]">
             {headlineLines.map((line, i) => (
               <span key={line} className="block">
-                <SettleText
+                <RiseReveal
                   text={line}
-                  delay={150 + i * 120}
+                  delay={150 + i * 140}
+                  block="var(--color-lime)"
                   gradient={["#ffffff", "var(--color-lime-glow)"]}
                 />
               </span>
@@ -69,14 +70,14 @@ export function Hero() {
         <div className="flex w-full flex-col items-center gap-8">
           <p
             className="intro-fade max-w-[458px] text-[16px] leading-[1.5] text-white sm:text-[18px]"
-            style={{ animationDelay: "850ms" }}
+            style={{ animationDelay: "700ms" }}
           >
             Boost your energy and focus with ceremonial-grade matcha made from the finest tea leaves.
           </p>
 
           <div
             className="intro-fade flex items-start gap-3 rounded-full bg-btn-dark p-2"
-            style={{ animationDelay: "950ms" }}
+            style={{ animationDelay: "800ms" }}
           >
             <a
               href="#products"

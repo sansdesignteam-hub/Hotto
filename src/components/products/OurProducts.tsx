@@ -5,7 +5,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { products } from "@/data/products";
 import { useInView } from "@/components/ui/useInView";
 import { ProductCard } from "./ProductCard";
-import { SettleText } from "@/components/ui/SettleText";
+import { RiseReveal } from "@/components/ui/RiseReveal";
 import { TitleBackdrop, backdropVariants, type BackdropVariant } from "./TitleBackdrop";
 
 /** Jumlah salinan deretan produk; mulai dari salinan tengah agar bisa digeser ke dua arah. */
@@ -166,7 +166,7 @@ export function OurProducts() {
       <div ref={titleRef} data-inview={titleInView} className="relative isolate w-full overflow-hidden px-5 py-8 sm:px-[60px] sm:py-10">
         {backdrop && <TitleBackdrop variant={backdrop} />}
         <h2 className="flex text-[44px] leading-none tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[70px]">
-          <SettleText text="Our Products" stagger={30} />
+          <RiseReveal text="Our Products" delay={100} block="var(--color-forest)" />
         </h2>
         <span aria-hidden className="reveal-line absolute inset-x-0 bottom-0 h-px bg-line" />
       </div>

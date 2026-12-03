@@ -58,46 +58,57 @@ body {
   }
 }
 
-/* ───────────────────────── Settle (headline & judul section) ─────────────────────────
-   Huruf demi huruf turun pelan dari buram & sedikit miring, lalu mengendap tajam.
-   Lihat components/ui/SettleText.tsx. */
+/* ───────────────────────── Rise reveal (headline & judul section) ─────────────────────────
+   Per baris: balok naik dari garis dasar → menutupi baris → terangkat ke atas,
+   teks muncul di balik balok lalu ikut naik 0.18em. Lihat components/ui/RiseReveal.tsx. */
 
-@keyframes settle {
-  0%   { opacity: 0; filter: blur(10px); transform: translate3d(0, -0.32em, 0) rotate(-8deg) scale(1.12); }
-  55%  { opacity: 1; }
-  100% { opacity: 1; filter: blur(0); transform: none; }
+@keyframes rr-block {
+  0%   { transform: scaleY(0); transform-origin: 50% 100%; }
+  42%  { transform: scaleY(1); transform-origin: 50% 100%; }
+  52%  { transform: scaleY(1); transform-origin: 50% 0%; }
+  100% { transform: scaleY(0); transform-origin: 50% 0%; }
 }
-.settle-char {
-  display: inline-block;
-  animation: settle 900ms var(--ease-out-expo) both;
-  transform-origin: 50% 80%;
+@keyframes rr-text {
+  0%, 46% { opacity: 0; transform: translateY(0.18em); }
+  47%     { opacity: 1; transform: translateY(0.18em); animation-timing-function: var(--ease-out-expo); }
+  100%    { opacity: 1; transform: none; }
 }
-.settle-gradient {
+.rr-block {
+  position: absolute;
+  inset: 0.04em -0.08em -0.1em;
+  transform: scaleY(0);
+  pointer-events: none;
+  animation: rr-block 780ms cubic-bezier(0.65, 0, 0.35, 1) var(--rr-delay, 0ms) both;
+}
+.rr-text { animation: rr-text 1100ms linear var(--rr-delay, 0ms) both; }
+
+/* Di section yang di-scroll: tunggu sampai masuk layar. */
+[data-inview="false"] .rr-block,
+[data-inview="false"] .rr-text { animation-play-state: paused; }
+
+/* Gradasi teks mengalir: gelombang --ga ↔ --gb bergerak kiri → kanan, satu putaran per 18 s.
+   --gp (fase) dianimasikan di pembungkus baris lalu diwarisi teksnya. */
+@property --gp { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes flow { to { --gp: 1; } }
+.flow-line { animation: flow 18s linear infinite; }
+.flow-text {
+  background-image: linear-gradient(90deg,
+    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0 - var(--gp)) * 1turn))) 0%,
+    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.25 - var(--gp)) * 1turn))) 25%,
+    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.5 - var(--gp)) * 1turn))) 50%,
+    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.75 - var(--gp)) * 1turn))) 75%,
+    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((1 - var(--gp)) * 1turn))) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-
-/* Gradasi mengalir: gelombang warna --ga ↔ --gb bergerak kiri → kanan, satu putaran per 18 s.
-   --gp (fase) dianimasikan di pembungkus baris lalu diwarisi tiap huruf; huruf ke-i memakai
-   potongan --t0 → --t1 dari gelombang, jadi warna tetap menyambung antar huruf. */
-@property --gp { syntax: "<number>"; inherits: true; initial-value: 0; }
-@keyframes flow { to { --gp: 1; } }
-.settle-flow-line { animation: flow 18s linear infinite; }
-.settle-flow-line .settle-gradient {
-  background-image: linear-gradient(90deg,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((var(--t0) - var(--gp)) * 1turn))),
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((var(--t1) - var(--gp)) * 1turn))));
-}
-[data-offscreen="true"] .settle-flow-line { animation-play-state: paused; }
-
-/* Di section yang di-scroll: tunggu sampai masuk layar. */
-[data-inview="false"] .settle-char { animation-play-state: paused; }
+[data-offscreen="true"] .flow-line { animation-play-state: paused; }
 
 /* ───────────────────────── Hero: intro timeline ─────────────────────────
-   0.15–1.40  headline huruf demi huruf "settle" (baris 2 +120 ms)
-   0.35–2.35  kemasan turun lembut: pouch → kaleng → foil
-   0.85–1.45  deskripsi & tombol fade
+   0.15–1.40  headline per baris "rise reveal" (baris 2 +140 ms)
+   0.70–1.40  deskripsi & tombol fade
+   1.05–3.05  kemasan turun lembut setelah teks selesai: pouch → kaleng → foil
+              (teks dulu, baru produk — supaya tidak berebut fokus)
    setelah mendarat: kemasan melayang halus & mengikuti mouse            */
 
 @keyframes fade-up {
@@ -153,11 +164,11 @@ body {
 .intro-fade   { animation: fade-up 520ms var(--ease-out-expo) both; }
 .intro-appear { animation: fade-in 600ms ease-out both; }
 
-.drop-pouch { animation: pouch-drop 1100ms both; animation-delay: 350ms; transform-origin: 50% 100%; }
-.drop-tin   { animation: tin-drop 1300ms both; animation-delay: 600ms; }
-.tilt-tin   { animation: tin-tilt 1300ms ease-out both; animation-delay: 600ms; }
-.drop-foil  { animation: foil-drop 1500ms both; animation-delay: 850ms; }
-.tilt-foil  { animation: foil-tilt 1500ms ease-out both; animation-delay: 850ms; }
+.drop-pouch { animation: pouch-drop 1100ms both; animation-delay: 1050ms; transform-origin: 50% 100%; }
+.drop-tin   { animation: tin-drop 1300ms both; animation-delay: 1300ms; }
+.tilt-tin   { animation: tin-tilt 1300ms ease-out both; animation-delay: 1300ms; }
+.drop-foil  { animation: foil-drop 1500ms both; animation-delay: 1550ms; }
+.tilt-foil  { animation: foil-tilt 1500ms ease-out both; animation-delay: 1550ms; }
 
 /* Ikut mouse: tiap kemasan bergeser sesuai --depth (depan = lebih jauh). */
 .follow {
@@ -173,9 +184,9 @@ body {
 }
 html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 
-.float-pouch { --float-y: -6px; animation: float 6s ease-in-out 1.6s infinite; }
-.float-tin   { --float-y: -4px; animation: float 7s ease-in-out 2s infinite; }
-.float-foil  { --float-y: -8px; animation: float 5.2s ease-in-out 2.5s infinite; }
+.float-pouch { --float-y: -6px; animation: float 6s ease-in-out 2.3s infinite; }
+.float-tin   { --float-y: -4px; animation: float 7s ease-in-out 2.7s infinite; }
+.float-foil  { --float-y: -8px; animation: float 5.2s ease-in-out 3.2s infinite; }
 
 /* Loop dijeda saat hero tidak terlihat (hemat baterai) — lihat HeroMotionGate. */
 [data-offscreen="true"] .follow { animation-play-state: paused; }
@@ -264,10 +275,11 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .settle-char, .intro-fade, .intro-appear,
+  .rr-block, .rr-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
-  .marquee-track, .powder-dot, .settle-flow-line { animation: none !important; }
+  .marquee-track, .powder-dot, .flow-line { animation: none !important; }
+  .rr-block { display: none; }
   .follow { transform: none !important; transition: none !important; }
   .tilt-tin  { transform: rotate(15.07deg); }
   .tilt-foil { transform: rotate(-12.93deg); }

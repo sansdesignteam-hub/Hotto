@@ -56,9 +56,9 @@ bawah dan tingginya 69,7% hero (xl) / 56% (lg); rumput `top: calc(100% - min(23.
 **Hero (sekali saat load)**
 | Waktu | Yang terjadi |
 |---|---|
-| 0,15–1,4 s | headline huruf demi huruf **"settle"**: turun dari buram & sedikit miring lalu mengendap tajam (24 ms/huruf), baris 2 +120 ms |
-| 0,35–2,35 s | kemasan turun lembut: pouch (mantap) → kaleng (1 pantulan pelan) → foil (melayang lebih lama) |
-| 0,85–1,45 s | deskripsi & tombol fade |
+| 0,15–1,4 s | headline per baris **"rise reveal"**: balok lime naik dari garis dasar, teks muncul di baliknya, balok terangkat & teks naik 0.18em; baris 2 +140 ms |
+| 0,7–1,4 s | deskripsi & tombol fade |
+| 1,05–3,05 s | kemasan turun lembut **setelah teks selesai** (agar tidak berebut fokus): pouch (mantap) → kaleng (1 pantulan pelan) → foil (melayang lebih lama) |
 | setelah mendarat | kemasan melayang halus (`.float-*`) & ikut gerak mouse sesuai kedalaman (`.follow`, desktop) |
 | interaksi | kemasan bisa **ditarik & digulingkan** dengan kursor (`useRollDrag`): rotasi = jarak / radius, dilepas → terlempar lalu kembali dengan pegas. Mouse/pen saja, sentuhan tetap untuk scroll |
 
@@ -70,7 +70,7 @@ Background (langit & rumput) **diam** — tidak ada loop. Satu-satunya gerak lat
 **Parallax saat scroll** (CSS scroll-driven, `.px-*` + `view-timeline: --hero`): langit paling lambat, teks naik & memudar,
 kemasan naik, rumput paling cepat. Browser tanpa dukungan `animation-timeline` tampil statis.
 
-**Our Products (saat di-scroll)**: judul dengan efek "settle", garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
+**Our Products (saat di-scroll)**: judul dengan "rise reveal" balok hijau tua (`forest`), garis tumbuh dari kiri; card Premium → Ceremonial → Culinary
 muncul berurutan (jeda 100 ms, naik 20 px; mobile 10 px tanpa jeda, per card). Hover desktop: gambar naik 6 px.
 
 **Deretan produk (carousel tanpa ujung)**: produk dirender 3× (mulai di salinan tengah, `scrollLeft` dilompatkan ±1 set
@@ -84,7 +84,7 @@ Harga, link detail & aksi keranjang masih placeholder (belum ada data).
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).
 
-Efek teks = `components/ui/SettleText.tsx`; gradasi headline dibagi per huruf dan mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran, `@property --gp`; berhenti saat hero di luar layar & reduce-motion). Kemasan tanpa drop-shadow.
+Efek teks = `components/ui/RiseReveal.tsx` (konsep balok seperti video referensi, tapi gerak vertikal & satu balok); gradasi headline mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran, `@property --gp`; berhenti saat hero di luar layar & reduce-motion). Kemasan tanpa drop-shadow.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.
