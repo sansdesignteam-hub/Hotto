@@ -84,7 +84,7 @@ Harga, link detail & aksi keranjang masih placeholder (belum ada data).
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).
 
-Efek teks = `components/ui/SettleText.tsx`; gradasi headline dibagi per huruf (statis, sesuai Figma). Kemasan tanpa drop-shadow.
+Efek teks = `components/ui/SettleText.tsx`; gradasi headline dibagi per huruf dan mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran, `@property --gp`; berhenti saat hero di luar layar & reduce-motion). Kemasan tanpa drop-shadow.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.

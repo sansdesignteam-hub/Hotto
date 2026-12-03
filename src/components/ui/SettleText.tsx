@@ -16,7 +16,8 @@ type Props = {
  * lalu mengendap tajam di tempatnya — seperti bubuk matcha yang menetap.
  *
  * Gradasi dibagi per huruf (huruf ke-i mendapat potongan i/n → (i+1)/n), jadi
- * tetap terlihat menyambung walau tiap huruf dianimasikan terpisah.
+ * tetap terlihat menyambung walau tiap huruf dianimasikan terpisah. Gradasi itu
+ * mengalir pelan kiri → kanan tanpa henti (`.settle-flow-line` di globals.css).
  * Huruf-huruf ditulis berdampingan tanpa spasi tambahan, jadi teks yang terbaca
  * (mesin pencari, screen reader, copy-paste) tetap utuh: "Premium Matcha,".
  * Di dalam elemen ber-`data-inview`, animasi menunggu sampai masuk layar.
@@ -24,19 +25,18 @@ type Props = {
 export function SettleText({ text, delay = 0, stagger = 24, gradient, className = "" }: Props) {
   const chars = [...text];
   const n = chars.length;
-  const mix = (t: number) =>
-    gradient ? `color-mix(in oklab, ${gradient[0]}, ${gradient[1]} ${(t * 100).toFixed(1)}%)` : "";
+  const wrapStyle = gradient
+    ? ({ "--ga": gradient[0], "--gb": gradient[1] } as CSSProperties)
+    : undefined;
 
   return (
-    <span className={`inline-block whitespace-nowrap ${className}`}>
+    <span className={`inline-block whitespace-nowrap ${gradient ? "settle-flow-line" : ""} ${className}`} style={wrapStyle}>
       {chars.map((ch, i) => {
         if (ch === " ") return " ";
         const style: CSSProperties = {
           animationDelay: `${delay + i * stagger}ms`,
-          ...(gradient && {
-            backgroundImage: `linear-gradient(90deg, ${mix(i / n)}, ${mix((i + 1) / n)})`,
-          }),
-        };
+          ...(gradient && { "--t0": (i / n).toFixed(4), "--t1": ((i + 1) / n).toFixed(4) }),
+        } as CSSProperties;
         return (
           <span key={i} className={`settle-char ${gradient ? "settle-gradient" : ""}`} style={style}>
             {ch}
