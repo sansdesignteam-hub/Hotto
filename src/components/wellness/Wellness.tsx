@@ -4,7 +4,7 @@ import { wellness } from "@/data/wellness";
 import { InView } from "@/components/ui/InView";
 import { RiseReveal } from "@/components/ui/RiseReveal";
 import { CroppedImage } from "@/components/ui/CroppedImage";
-import { QuoteFill } from "./QuoteFill";
+import { TestimonialSlider } from "./TestimonialSlider";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
@@ -15,7 +15,6 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
  */
 export function Wellness() {
   const { hero, wellnessCard, lifestyleCard, testimonials } = wellness;
-  const t = testimonials[0];
 
   return (
     <section id="wellness" className="bg-mint px-5 py-16 sm:px-10 lg:px-20 lg:py-20">
@@ -54,7 +53,7 @@ export function Wellness() {
           </InView>
 
           {/* Bento */}
-          <div className="grid gap-6 lg:h-[978px] lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:h-[978px] lg:grid-cols-2">
             <div className="flex flex-col gap-6">
               {/* Wellness */}
               <InView threshold={0.2} className="reveal-up">
@@ -103,29 +102,7 @@ export function Wellness() {
 
             {/* Testimoni */}
             <InView threshold={0.2} className="reveal-up" style={delay(240)}>
-              <figure className="testimonial-card flex h-full flex-col items-center justify-between gap-10 rounded-[24px] border border-card-line bg-white px-6 py-12 shadow-soft sm:px-[110px] lg:gap-0 lg:py-[45px]">
-                <div className="flex w-full max-w-[408px] flex-col items-center justify-center gap-8 lg:h-[720px] lg:pt-[45px]">
-                  <div className="avatar-pop relative size-[104px] overflow-hidden rounded-[12px] bg-line">
-                    <Image src={t.avatar} alt={`Portrait of ${t.name}`} fill sizes="104px" className="object-cover" />
-                  </div>
-                  <blockquote className="w-full text-[26px] leading-[1.2] text-black sm:text-[37px]">
-                    <QuoteFill quote={t.quote} />
-                  </blockquote>
-                  <figcaption className="w-full">
-                    <p className="flex items-center gap-1.5 text-[20px] font-medium leading-[1.5] text-black sm:text-[24px]">
-                      {t.name}
-                      {t.verified && <Image src="/icons/verify.svg" alt="Verified" width={24} height={24} />}
-                    </p>
-                    <p className="text-[16px] leading-[1.5] text-soft-gray sm:text-[18px]">{t.role}</p>
-                  </figcaption>
-                </div>
-                {/* Indikator slide — jumlahnya mengikuti data testimoni */}
-                <div className="flex items-center gap-1.5" aria-hidden>
-                  {testimonials.map((x, i) => (
-                    <span key={x.name} className={`h-1 rounded-[32px] ${i === 0 ? "w-[55px] bg-black" : "w-[28px] bg-black/12"}`} />
-                  ))}
-                </div>
-              </figure>
+              <TestimonialSlider items={testimonials} />
             </InView>
           </div>
         </div>

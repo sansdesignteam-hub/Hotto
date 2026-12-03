@@ -1,5 +1,17 @@
 import type { Crop } from "./products";
 
+export type Testimonial = {
+  /** [bagian tebal, bagian abu] — lihat QuoteFill */
+  quote: [string, string];
+  name: string;
+  role: string;
+  verified?: boolean;
+  /** Foto; tanpa foto tampil inisial. */
+  avatar?: string;
+  /** Testimoni contoh (bukan asli) — wajib diganti sebelum live. */
+  sample?: boolean;
+};
+
 /** Section "Wellness" (Figma 20:101). Teks persis dari desain. */
 export const wellness = {
   eyebrow: "Premium Purity",
@@ -25,21 +37,46 @@ export const wellness = {
     },
     benefits: ["Rich in Antioxidants", "100% Premium Matcha", "Naturally Energizing"],
   },
-  /**
-   * Testimoni. Indikator di bawah kartu mengikuti jumlah testimoni; tambahkan entri
-   * (asli) di sini dan kartu otomatis menjadi slider.
-   */
   testimonials: [
     {
       // bagian pertama tebal, sisanya abu (Figma 20:131)
       quote: [
         "Crafted from premium matcha leaves, every cup delivers natural energy, powerful",
         "antioxidants, and a smooth, refreshing taste to support your daily wellness.",
-      ] as [string, string],
+      ],
       name: "Sarah Chen",
       role: "Certified Nutritionist & Food Blogger",
       verified: true,
       avatar: "/images/testimonial-sarah.jpg",
     },
-  ],
+    // ⚠️ CONTOH (sample: true) — hanya untuk mencoba slider. Ganti dengan testimoni ASLI
+    // pelanggan (nama, peran, foto, izin tampil) sebelum website live, atau hapus.
+    {
+      quote: [
+        "I swapped my afternoon coffee for a matcha latte, and",
+        "the calm, steady energy now carries me through the whole day without the crash.",
+      ],
+      name: "Maya R.",
+      role: "Home Barista",
+      sample: true,
+    },
+    {
+      quote: [
+        "The ceremonial grade whisks up silky and bright,",
+        "with a naturally sweet finish that makes my morning ritual feel special.",
+      ],
+      name: "Daniel K.",
+      role: "Runner & Early Riser",
+      sample: true,
+    },
+    {
+      quote: [
+        "Smooth, vibrant and never bitter, it has become",
+        "the one ingredient I reach for in lattes, smoothies and weekend baking.",
+      ],
+      name: "Aiko T.",
+      role: "Tea Enthusiast",
+      sample: true,
+    },
+  ] satisfies Testimonial[],
 };

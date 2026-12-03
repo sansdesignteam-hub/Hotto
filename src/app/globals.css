@@ -401,6 +401,14 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 .avatar-pop { transform: scale(0.6); opacity: 0; transition: transform 800ms var(--ease-out-expo) 350ms, opacity 400ms ease-out 350ms; }
 [data-inview="true"] .avatar-pop { transform: none; opacity: 1; }
 
+/* Slider testimoni */
+.testimonial-track { transition: transform 700ms var(--ease-out-expo); }
+.testimonial-slide { transition: opacity 500ms ease-out; }
+.testimonial-slide[data-active="false"] { opacity: 0.25; }
+@keyframes dot-run { from { transform: scaleX(0); } to { transform: none; } }
+.dot-fill { transform-origin: 0 50%; }
+.dot-run { animation: dot-run var(--dot-duration, 7s) linear both; }
+
 /* Kutipan: tampilan dasar = Figma (dua warna) */
 .qf-soft { color: rgb(0 0 0 / 0.4); }
 
@@ -432,6 +440,7 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
   .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float,
   .burst, .burst-spin, .burst-bob { animation: none !important; }
   .burst { opacity: 1; }
+  .testimonial-track, .testimonial-slide { transition: none !important; }
   .pill, .avatar-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
   .sticker-pop { opacity: 1; }
   .rr-block { display: none; }
