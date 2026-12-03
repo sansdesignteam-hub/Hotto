@@ -18,8 +18,10 @@ src/
   components/
     hero/         Hero, SiteHeader, HeroPackages, ScrollDownButton
     products/     OurProducts (judul, carousel), ProductCard
-    ui/           CroppedImage (crop gambar ala Figma), useInView
+    feature/      Feature, FeatureCard, Sticker
+    ui/           CroppedImage (crop gambar ala Figma), useInView, InView, RiseReveal
   data/products.ts  data produk + crop kemasan
+  data/feature.ts   teks, harga & foto kartu section Feature
 ```
 
 ## Section
@@ -27,6 +29,7 @@ src/
 |---|---|---|
 | Hero | `4:109` (1440×978) | banner promo, navbar, foto langit + produk + rumput (3 layer), headline, CTA, tombol scroll down |
 | Our Products | `4:166` (1440×637) | judul, 3 produk dengan garis pemisah, panah carousel |
+| Feature | `16:55` (1440×1039) | label + judul + deskripsi, 2 stiker (Pure Harmony / Calm Essence), foto latar whisk matcha (dibalik horizontal, pudar putih di atas), 2 kartu produk mengambang dengan harga & tombol Detail Product |
 
 ## Token desain (dari Figma)
 - Font: **Inter Tight** (Regular/Medium) untuk semua teks; **Fira Code** hanya untuk banner promo.
@@ -80,6 +83,15 @@ digeser manual dengan snap. Card **terbuka** saat hover (desktop) / fokus keyboa
 gambar naik & membesar, panel aksi (Add to cart, View details, info ongkir) melebar 190 px. Di < md card tidak
 melebar — panel aksi menggantikan deskripsi. CSS: `.product-track`, `.product-card`, `.card-*` di globals.css.
 Harga, link detail & aksi keranjang masih placeholder (belum ada data).
+
+**Feature (16:55)**: desktop memakai posisi bebas seperti Figma, dihitung dari tengah layar (kartu kiri
+`50% − 653px`, kanan `50% − 661px` dari kanan). Di 1024–1279 kartu diturunkan agar tidak menabrak paragraf.
+Mobile: judul → stiker → kartu digeser horizontal (snap) di atas foto. Gerak: label/judul (rise reveal balok hijau tua)
+→ deskripsi → stiker "pop" memantul lalu melayang (hover: membesar & miring) → kartu naik. Scroll: foto latar
+bergeser ±3% (lebih lambat dari halaman), kartu kiri ±40px & kanan ±110px (kedalaman, lg+). Hover kartu: terangkat
+8px + bayangan, foto zoom 1.05, tombol terisi hitam dari bawah dan panah muncul. Font Helvetica Neue & Cascadia Code
+di Figma diganti Inter Tight & Fira Code (konsisten dengan section lain). Harga per-kg kartu kiri ditulis
+`€1.833,33/Kg` (di Figma `€1,833,33/Kg`, kemungkinan salah ketik); ukuran teks per-kg disamakan 16px.
 
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).

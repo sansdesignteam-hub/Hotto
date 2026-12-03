@@ -17,6 +17,11 @@
   --color-placeholder: #b9b8b8;
   --color-pebble: #e7e7df;
   --color-line: #d9d9d9;
+  /* Section Feature (16:55) */
+  --color-muted: #525252;
+  --color-line-soft: #e5e0e0;
+  --color-moss: #1a2c01;
+  --color-umber: #201601;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -196,7 +201,8 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 .reveal-line { transform: scaleX(0); transform-origin: 0 50%; transition: transform 900ms var(--ease-out-expo) 150ms; }
 .reveal-up   { transform: translateY(var(--reveal-y, 20px)); opacity: 0; transition: transform 700ms var(--ease-out-expo), opacity 600ms ease-out; transition-delay: var(--reveal-delay, 0ms); }
 
-[data-inview="true"] .reveal-up { transform: none; opacity: 1; }
+[data-inview="true"] .reveal-up,
+[data-inview="true"].reveal-up { transform: none; opacity: 1; }
 [data-inview="true"] .reveal-line { transform: scaleX(1); }
 
 /* ───────────────────────── Our Products: deretan tanpa ujung + card terbuka ───────────────────────── */
@@ -273,12 +279,77 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 [data-paused="true"] .marquee-track,
 [data-paused="true"] .powder-dot { animation-play-state: paused; }
 
+/* ───────────────────────── Feature (16:55) ─────────────────────────
+   Masuk layar: label & judul (rise reveal) → deskripsi → stiker "pop" → kartu naik.
+   Scroll: foto latar bergeser lebih lambat dari halaman, kartu kiri & kanan bergerak
+   dengan kecepatan berbeda (kedalaman). Hover kartu: terangkat, foto zoom, tombol terisi. */
+
+@keyframes sticker-pop {
+  0%   { transform: scale(0.2) rotate(-24deg); opacity: 0; }
+  60%  { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  80%  { transform: scale(0.97) rotate(-1.5deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes sticker-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -7px; }
+}
+.sticker-pop { opacity: 0; }
+[data-inview="true"] .sticker-pop {
+  animation: sticker-pop 900ms var(--ease-out-expo) var(--pop-delay, 0ms) both;
+}
+.sticker-float {
+  animation: sticker-float 5.5s ease-in-out infinite;
+  transition: scale 400ms var(--ease-out-expo), rotate 400ms var(--ease-out-expo);
+}
+.sticker-pop + .sticker-pop .sticker-float { animation-duration: 6.5s; animation-delay: -2s; }
+@media (hover: hover) {
+  .sticker-float:hover { scale: 1.08; rotate: -4deg; }
+}
+
+.feature-card { transition: transform 500ms var(--ease-out-expo), box-shadow 500ms var(--ease-out-expo); }
+.feature-photo { transition: transform 900ms var(--ease-out-expo); }
+.detail-btn { transition: color 300ms ease-out, border-color 300ms ease-out; }
+.detail-fill { transform: scaleY(0); transform-origin: 50% 100%; transition: transform 450ms var(--ease-out-expo); }
+.detail-arrow { width: 0; opacity: 0; transform: translate(-6px, 6px); transition: width 400ms var(--ease-out-expo), opacity 300ms ease-out, transform 400ms var(--ease-out-expo); }
+@media (hover: hover) {
+  .feature-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -24px rgb(10 10 10 / 0.25); }
+  .feature-card:hover .feature-photo { transform: scale(1.05); }
+}
+.detail-btn:hover, .detail-btn:focus-visible { color: var(--color-white); border-color: var(--color-ink); }
+.detail-btn:hover .detail-fill, .detail-btn:focus-visible .detail-fill { transform: none; }
+.detail-btn:hover .detail-arrow, .detail-btn:focus-visible .detail-arrow { width: 16px; opacity: 1; transform: none; }
+
+.feature-cards::-webkit-scrollbar { display: none; }
+
+@keyframes px-feature-bg { from { transform: translate3d(0, -3%, 0) scale(1.07); } to { transform: translate3d(0, 3%, 0) scale(1.07); } }
+@keyframes px-card-a { from { transform: translate3d(0, 40px, 0); } to { transform: translate3d(0, -40px, 0); } }
+@keyframes px-card-b { from { transform: translate3d(0, 110px, 0); } to { transform: translate3d(0, -110px, 0); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .feature-timeline { view-timeline: --feature block; }
+    .feature-bg, .px-card-a, .px-card-b {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --feature;
+      animation-range: cover 0% cover 100%;
+    }
+    .feature-bg { animation-name: px-feature-bg; }
+    @media (min-width: 1024px) {
+      .px-card-a { animation-name: px-card-a; }
+      .px-card-b { animation-name: px-card-b; }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
-  .marquee-track, .powder-dot, .flow-line { animation: none !important; }
+  .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float { animation: none !important; }
+  .sticker-pop { opacity: 1; }
   .rr-block { display: none; }
   .follow { transform: none !important; transition: none !important; }
   .tilt-tin  { transform: rotate(15.07deg); }
