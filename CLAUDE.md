@@ -104,11 +104,11 @@ di Figma diganti Inter Tight & Fira Code (konsisten dengan section lain). Harga 
 (clip-path inset 7% → 0) sambil zoom-out 1.18 → 1 (scroll-driven; kotak foto `overflow-clip`, bukan hidden, supaya
 `view()` mengukur scroll halaman) → stiker "Yummy!" meletup, berputar pelan 24 s & mengambang (hover: berputar cepat)
 → kartu bento naik berurutan (0/120/240 ms) → 3 pil manfaat meluncur dari kanan → kutipan testimoni **menghitam
-kata demi kata mengikuti scroll** (`QuoteFill`): saat kartu di tengah layar batasnya tepat setelah "powerful" seperti
-Figma, tanpa dukungan/reduce-motion tampil dua warna statis. Hover kartu: foto zoom 1.05. **Testimoni = slider** (`TestimonialSlider`): geser jari / tarik mouse
+kata demi kata mengikuti scroll** (`QuoteFill`): semua kata mulai abu lalu menghitam (cover 8% → 40%), hasil akhir **hitam penuh**;
+tanpa dukungan/reduce-motion langsung hitam. Hover kartu: foto zoom 1.05. **Testimoni = slider** (`TestimonialSlider`): geser jari / tarik mouse
 (ambang 18% atau lemparan cepat; vertikal tetap scroll halaman via `touch-action: pan-y`), klik garis indikator,
 panah keyboard; ganti otomatis 7 s dengan garis aktif terisi, berhenti saat hover/geser/di luar layar/reduce-motion.
-Setiap slide memakai QuoteFill (warna mengikuti scroll). Grid bento wajib `grid-cols-1` di mobile (kolom `minmax(0,1fr)`),
+Setiap slide memakai QuoteFill; saat slide berganti kutipannya diputar ulang abu → hitam kata demi kata (`.qf-replay`, berbasis waktu). Grid bento wajib `grid-cols-1` di mobile (kolom `minmax(0,1fr)`),
 kalau tidak track slider melebarkan halaman. **3 testimoni terakhir di `data/wellness.ts` adalah CONTOH (`sample: true`,
 avatar inisial, tanpa verified) — ganti dengan testimoni asli sebelum live.** Foto lapis bawah kartu
 latte di Figma (kaleng minuman merek lain, tertutup penuh) sengaja tidak dipakai.

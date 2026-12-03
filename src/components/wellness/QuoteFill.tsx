@@ -1,25 +1,27 @@
 import type { CSSProperties } from "react";
 
 /**
- * Kutipan yang "terbaca" saat di-scroll: kata demi kata berubah dari abu ke hitam.
- * Tepat saat kartu di tengah layar, batas hitam/abu jatuh di posisi yang sama dengan
- * Figma (setelah kata "powerful"), lalu sisanya ikut menghitam saat terus di-scroll.
- * Tanpa dukungan scroll-driven animation / reduce motion: tampil dua warna seperti Figma.
+ * Kutipan yang "terbaca": kata demi kata berubah dari abu ke hitam sampai seluruhnya hitam.
+ * - Saat di-scroll: mengikuti posisi kartu, selesai ketika kartu sudah penuh di layar.
+ * - `replay` (slide berganti): diputar ulang berdasarkan waktu, kata demi kata.
+ * Tanpa dukungan scroll-driven animation / reduce motion: langsung hitam.
  */
-export function QuoteFill({ quote }: { quote: [string, string] }) {
-  const strong = quote[0].split(" ");
-  const soft = quote[1].split(" ");
-  const k = strong.length;
-  const n = k + soft.length;
+export function QuoteFill({ quote, replay = false }: { quote: [string, string]; replay?: boolean }) {
+  const words = [...quote[0].split(" "), ...quote[1].split(" ")];
+  const n = words.length;
 
   return (
-    <p className="quote-fill">
-      {[...strong, ...soft].map((word, i) => {
-        // kata tebal selesai sebelum 50% (kartu di tengah layar), sisanya 50%..76%
-        const start = i < k ? 16 + (i / k) * 30 : 50 + ((i - k) / (n - k)) * 22;
-        const style = { "--qs": `${start.toFixed(1)}%`, "--qe": `${(start + 4).toFixed(1)}%` } as CSSProperties;
+    <p className={`quote-fill ${replay ? "qf-replay" : ""}`}>
+      {words.map((word, i) => {
+        // scroll: kata pertama mulai di cover 8%, kata terakhir selesai di cover 40%
+        const start = 8 + (i / Math.max(1, n - 1)) * 28;
+        const style = {
+          "--qs": `${start.toFixed(1)}%`,
+          "--qe": `${(start + 4).toFixed(1)}%`,
+          "--qi": i,
+        } as CSSProperties;
         return (
-          <span key={i} className={`qf-word ${i < k ? "qf-strong" : "qf-soft"}`} style={style}>
+          <span key={i} className="qf-word" style={style}>
             {word}
             {i < n - 1 ? " " : ""}
           </span>
