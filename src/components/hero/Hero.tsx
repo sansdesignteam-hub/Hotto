@@ -30,8 +30,8 @@ export function Hero() {
 
       <SiteHeader />
 
-      {/* ── Teks ── */}
-      <div className="px-text relative z-30 order-1 mx-auto flex w-full max-w-[625px] flex-col items-center gap-6 px-5 pt-[160px] text-center sm:pt-[190px] lg:absolute lg:left-[max(24px,calc(50%-625px))] lg:top-[calc(50%+17.5px)] lg:mx-0 lg:w-[520px] lg:-translate-y-1/2 lg:px-0 lg:pt-0 xl:w-[625px]">
+      {/* ── Teks (lapisan: langit < teks < kemasan < rumput, supaya kemasan yang ditarik lewat di depan teks) ── */}
+      <div className="px-text relative z-[11] order-1 mx-auto flex w-full max-w-[625px] flex-col items-center gap-6 px-5 pt-[160px] text-center sm:pt-[190px] lg:absolute lg:left-[max(24px,calc(50%-625px))] lg:top-[calc(50%+17.5px)] lg:mx-0 lg:w-[520px] lg:-translate-y-1/2 lg:px-0 lg:pt-0 xl:w-[625px]">
         <div className="flex w-full flex-col items-center gap-4">
           <a
             href="#products"
@@ -101,7 +101,7 @@ export function Hero() {
       </div>
 
       {/* ── Kemasan: kanvas 715×682 menempel di bawah hero, tingginya ikut tinggi hero ── */}
-      <div className="px-packages relative z-10 order-2 mx-auto mt-6 -mb-10 aspect-[715/682] w-[358px] sm:-mb-14 sm:w-[486px] lg:absolute lg:bottom-[-5.9%] lg:right-[2%] lg:mx-0 lg:mb-0 lg:mt-0 lg:h-[56%] lg:w-auto xl:left-[calc(50%+341.5px)] xl:right-auto xl:-translate-x-1/2 xl:h-[69.7%]">
+      <div className="px-packages pointer-events-none relative z-[12] order-2 mx-auto mt-6 -mb-10 aspect-[715/682] w-[358px] sm:-mb-14 sm:w-[486px] lg:absolute lg:bottom-[-5.9%] lg:right-[2%] lg:mx-0 lg:mb-0 lg:mt-0 lg:h-[56%] lg:w-auto xl:left-[calc(50%+341.5px)] xl:right-auto xl:-translate-x-1/2 xl:h-[69.7%]">
         <HeroPackages />
       </div>
 

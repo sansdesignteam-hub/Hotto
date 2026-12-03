@@ -172,6 +172,15 @@ body {
   transform: translate3d(calc(var(--mx) * var(--depth)), calc(var(--my) * var(--depth) * 0.6), 0);
   transition: transform 1000ms var(--ease-out-expo);
 }
+/* Tarik & gulingkan (desktop): hanya gambar kemasan yang bisa diraih, bukan kotaknya. */
+.roll { pointer-events: none; will-change: transform; }
+@media (pointer: fine) {
+  .roll-target { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+  .roll[data-dragging="true"] .roll-target { cursor: grabbing; }
+  .roll[data-dragging="true"] .follow { transition: none; }
+}
+html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
+
 .float-pouch { --float-y: -6px; animation: float 6s ease-in-out 1.6s infinite; }
 .float-tin   { --float-y: -4px; animation: float 7s ease-in-out 2s infinite; }
 .float-foil  { --float-y: -8px; animation: float 5.2s ease-in-out 2.5s infinite; }

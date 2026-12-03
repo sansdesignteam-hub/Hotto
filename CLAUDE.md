@@ -60,6 +60,10 @@ bawah dan tingginya 69,7% hero (xl) / 56% (lg); rumput `top: calc(100% - min(23.
 | 0,35–2,35 s | kemasan turun lembut: pouch (mantap) → kaleng (1 pantulan pelan) → foil (melayang lebih lama) |
 | 0,85–1,45 s | deskripsi & tombol fade; drop-shadow kemasan menguat saat mendarat |
 | setelah mendarat | kemasan melayang halus (`.float-*`) & ikut gerak mouse sesuai kedalaman (`.follow`, desktop) |
+| interaksi | kemasan bisa **ditarik & digulingkan** dengan kursor (`useRollDrag`): rotasi = jarak / radius, dilepas → terlempar lalu kembali dengan pegas. Mouse/pen saja, sentuhan tetap untuk scroll |
+
+Urutan lapisan hero: langit < teks < kemasan < rumput < tombol Scroll Down/header. Kemasan yang ditarik lewat di depan
+teks tapi tetap di belakang rumput. Wadah kemasan `pointer-events: none`; hanya gambar (`.roll-target`) yang bisa diraih.
 
 Background (langit & rumput) **diam** — tidak ada loop. Satu-satunya gerak latar adalah parallax saat scroll.
 
