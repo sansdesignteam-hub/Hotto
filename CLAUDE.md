@@ -57,6 +57,12 @@ src/
 
 ## Interaktif
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
+Navbar: Shopping → `#products`, About → `#feature`, Stories → `#wellness`, logo → `#top`. Search (form, Enter) dan
+panel search mobile menggulir ke Our Products. "Add to cart" menambah keranjang klien (`src/lib/cart.ts`) → badge lime
+di ikon keranjang + label "Added ✓". Akun/keranjang & tautan `href="#"` memunculkan toast "… coming soon"
+(`components/ui/Toaster.tsx`, menangkap semua klik `a[href="#"]` supaya tidak lompat ke atas).
+Semua tombol/tautan berbentuk tombol memakai kelas `.press` (transisi warna + mengecil 0,95 saat ditekan; mati saat
+reduce-motion) plus animasi hover ikonnya sendiri. Tombol baru: beri `press`.
 
 ## Motion
 **Tinggi hero** = tinggi layar (`lg:h-svh`, min 640px, maks 1000px). Kanvas kemasan (posisi dalam %) menempel di

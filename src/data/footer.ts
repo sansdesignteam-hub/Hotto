@@ -4,19 +4,19 @@ export type FooterLink = { label: string; href?: string };
 export const footerColumns: FooterLink[][] = [
   [
     { label: "Help", href: "#" },
-    { label: "Contact Us", href: "#" },
+    { label: "Contact Us", href: "mailto:hello@sansbrothers.com" },
     { label: "Shipping & Returns", href: "#" },
     { label: "FAQ", href: "#" },
   ],
   [
     { label: "Social Athletics", href: "#" },
-    { label: "About Us", href: "#" },
+    { label: "About Us", href: "#feature" },
     { label: "Test Pilots", href: "#" },
     { label: "Press", href: "#" },
     { label: "Sustainability", href: "#" },
   ],
   [
-    { label: "About Us", href: "#" },
+    { label: "About Us", href: "#feature" },
     { label: "Our Product", href: "#products" },
     { label: "Service", href: "#" },
   ],

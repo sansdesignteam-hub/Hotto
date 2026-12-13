@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { Toaster } from "@/components/ui/Toaster";
 
 // Font lokal: di-preload & diberi fallback Arial yang ukurannya disesuaikan,
 // supaya headline tidak berubah jumlah baris saat font selesai dimuat (CLS).
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         {children}
         <CustomCursor />
+        <Toaster />
       </body>
     </html>
   );

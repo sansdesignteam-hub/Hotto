@@ -75,7 +75,7 @@ export function Footer() {
                 <a
                   href={s.href}
                   aria-label={s.name}
-                  className="flex size-[36.957px] items-center justify-center rounded-[8px] bg-white transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5"
+                  className="press flex size-[36.957px] items-center justify-center rounded-[8px] bg-white hover:-translate-y-0.5 hover:bg-lime"
                 >
                   <Image src={s.icon} alt="" width={s.w} height={s.h} className={s.boxed ? "size-full" : undefined} />
                 </a>

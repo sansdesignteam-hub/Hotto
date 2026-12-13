@@ -1,15 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { toast, useCartCount } from "@/lib/cart";
 
-const navLinks = ["Shopping", "About", "Stories"];
+const navLinks = [
+  { label: "Shopping", href: "#products" },
+  { label: "About", href: "#feature" },
+  { label: "Stories", href: "#wellness" },
+];
+
+/** Pencarian belum punya halaman hasil: arahkan ke deretan produk. */
+function onSearch(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  const q = new FormData(e.currentTarget).get("q")?.toString().trim();
+  document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+  if (q) toast(`Showing our products for “${q}”`);
+}
 
 export function SiteHeader() {
   const [bannerOpen, setBannerOpen] = useState(true);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const cartCount = useCartCount();
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40">
+    <header id="top" className="absolute inset-x-0 top-0 z-40">
       {bannerOpen && (
         <div className="relative flex items-center justify-center bg-banner px-10 py-3">
           <p className="text-center font-mono text-[12px] uppercase leading-[16.2px] text-banner-ink sm:text-[14px]">
@@ -19,18 +34,27 @@ export function SiteHeader() {
             type="button"
             onClick={() => setBannerOpen(false)}
             aria-label="Close banner"
-            className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full p-0.5 transition-opacity hover:opacity-60"
+            className="press group absolute right-6 top-1/2 -translate-y-1/2 rounded-full p-0.5 hover:opacity-60"
           >
-            <Image src="/icons/close.svg" alt="" width={16} height={16} />
+            <Image
+              src="/icons/close.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="transition-transform duration-300 group-hover:rotate-90"
+            />
           </button>
         </div>
       )}
 
       <nav className="relative flex items-center justify-between px-5 py-4 sm:px-10">
         <ul className="hidden items-center gap-8 text-[16px] leading-[1.4] tracking-[0.2px] text-white md:flex">
-          {navLinks.map((label) => (
+          {navLinks.map(({ label, href }) => (
             <li key={label}>
-              <a href="#" className="transition-opacity hover:opacity-70">
+              <a
+                href={href}
+                className="press relative inline-block after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:opacity-70 hover:after:scale-x-100"
+              >
                 {label}
               </a>
             </li>
@@ -38,9 +62,9 @@ export function SiteHeader() {
         </ul>
 
         <a
-          href="#"
+          href="#top"
           aria-label="HOTTO home"
-          className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
+          className="press md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 hover:opacity-85"
         >
           <Image
             src="/images/logo.png"
@@ -53,32 +77,113 @@ export function SiteHeader() {
         </a>
 
         <div className="flex h-12 items-center gap-0 rounded-full bg-white p-1.5 md:w-[222px]">
-          <label className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-full bg-field p-2 max-md:hidden">
-            <Image src="/icons/search.svg" alt="" width={20} height={20} />
-            <span className="sr-only">Search</span>
-            <input
-              type="search"
-              placeholder="Search.."
-              className="w-full min-w-0 bg-transparent text-[16px] font-medium leading-[1.2] text-ink outline-none placeholder:text-placeholder"
-            />
-          </label>
-          <IconButton icon="/icons/search.svg" label="Search" className="md:hidden" />
-          <IconButton icon="/icons/shopping-bag.svg" label="Cart" />
-          <IconButton icon="/icons/user.svg" label="Account" />
+          <form
+            role="search"
+            onSubmit={onSearch}
+            className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-full bg-field p-2 transition-shadow focus-within:ring-2 focus-within:ring-lime max-md:hidden"
+          >
+            <label className="flex min-w-0 flex-1 items-center gap-2">
+              <Image src="/icons/search.svg" alt="" width={20} height={20} />
+              <span className="sr-only">Search</span>
+              <input
+                type="search"
+                name="q"
+                placeholder="Search.."
+                className="w-full min-w-0 bg-transparent text-[16px] font-medium leading-[1.2] text-ink outline-none placeholder:text-placeholder"
+              />
+            </label>
+          </form>
+          <IconButton
+            icon="/icons/search.svg"
+            label="Search"
+            className="md:hidden"
+            expanded={searchOpen}
+            onClick={() => setSearchOpen((v) => !v)}
+          />
+          <IconButton
+            icon="/icons/shopping-bag.svg"
+            label={cartCount ? `Cart, ${cartCount} item${cartCount > 1 ? "s" : ""}` : "Cart"}
+            badge={cartCount}
+            onClick={() =>
+              toast(cartCount ? `${cartCount} item${cartCount > 1 ? "s" : ""} in your cart — checkout is coming soon` : "Your cart is empty")
+            }
+          />
+          <IconButton icon="/icons/user.svg" label="Account" onClick={() => toast("Account sign-in is coming soon")} />
         </div>
+
+        {/* Pencarian mobile: muncul di bawah navbar saat ikon search ditekan */}
+        {searchOpen && (
+          <form
+            role="search"
+            onSubmit={(e) => {
+              onSearch(e);
+              setSearchOpen(false);
+            }}
+            className="drop-in absolute inset-x-5 top-full flex h-12 items-center gap-2 rounded-full bg-white p-1.5 sm:inset-x-10 md:hidden"
+          >
+            <label className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-full bg-field px-3">
+              <Image src="/icons/search.svg" alt="" width={20} height={20} />
+              <span className="sr-only">Search</span>
+              <input
+                type="search"
+                name="q"
+                autoFocus
+                placeholder="Search.."
+                className="w-full min-w-0 bg-transparent text-[16px] font-medium leading-[1.2] text-ink outline-none placeholder:text-placeholder"
+              />
+            </label>
+            <button
+              type="submit"
+              className="press h-full rounded-full bg-btn-dark px-4 text-[14px] font-medium text-white hover:bg-ink"
+            >
+              Search
+            </button>
+          </form>
+        )}
       </nav>
     </header>
   );
 }
 
-function IconButton({ icon, label, className = "" }: { icon: string; label: string; className?: string }) {
+function IconButton({
+  icon,
+  label,
+  className = "",
+  badge = 0,
+  expanded,
+  onClick,
+}: {
+  icon: string;
+  label: string;
+  className?: string;
+  badge?: number;
+  expanded?: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       aria-label={label}
-      className={`flex aspect-square h-full items-center justify-center rounded-full bg-field transition-colors hover:bg-pebble ${className}`}
+      aria-expanded={expanded}
+      onClick={onClick}
+      className={`press group relative flex aspect-square h-full items-center justify-center rounded-full bg-field hover:bg-pebble ${className}`}
     >
-      <Image src={icon} alt="" width={20} height={20} />
+      <Image
+        src={icon}
+        alt=""
+        width={20}
+        height={20}
+        className="transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-0.5"
+      />
+      {badge > 0 && (
+        <span
+          key={badge}
+          aria-hidden
+          className="cart-bump absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-lime px-1 text-[11px] font-semibold leading-none text-forest"
+        >
+          {badge}
+        </span>
+      )}
     </button>
   );
 }
