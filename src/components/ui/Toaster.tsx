@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { toast } from "@/lib/cart";
 
-/**
- * Notifikasi kecil di bawah layar. Juga menangkap klik pada tautan placeholder
- * (`href="#"`) supaya tidak melompat ke atas halaman, dan memberi tahu bahwa
- * halaman tujuannya belum tersedia.
- */
+/** Notifikasi kecil di bawah layar (keranjang, pencarian). */
 export function Toaster() {
   const [msg, setMsg] = useState<{ text: string; id: number } | null>(null);
   const timer = useRef<number>(undefined);
@@ -19,19 +14,9 @@ export function Toaster() {
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setMsg(null), 2600);
     };
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0) return;
-      const a = (e.target as Element | null)?.closest?.('a[href="#"]');
-      if (!a) return;
-      e.preventDefault();
-      const label = a.getAttribute("aria-label") || (a.querySelector(".ft-roll-a") ?? a).textContent?.trim() || "This page";
-      toast(`${label} is coming soon`);
-    };
     window.addEventListener("hotto:toast", onToast);
-    document.addEventListener("click", onClick);
     return () => {
       window.removeEventListener("hotto:toast", onToast);
-      document.removeEventListener("click", onClick);
       window.clearTimeout(timer.current);
     };
   }, []);

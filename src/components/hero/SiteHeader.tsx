@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { toast, useCartCount } from "@/lib/cart";
+import { openModal } from "@/lib/modal";
 
 const navLinks = [
   { label: "Shopping", href: "#products" },
@@ -21,6 +22,7 @@ function onSearch(e: FormEvent<HTMLFormElement>) {
 export function SiteHeader() {
   const [bannerOpen, setBannerOpen] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const cartCount = useCartCount();
 
   return (
@@ -47,7 +49,23 @@ export function SiteHeader() {
         </div>
       )}
 
-      <nav className="relative flex items-center justify-between px-5 py-4 sm:px-10">
+      <nav className="relative flex items-center justify-between gap-3 px-5 py-4 sm:px-10">
+        {/* Menu mobile: tombol hamburger → panel tautan meluncur turun */}
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => {
+            setMenuOpen((v) => !v);
+            setSearchOpen(false);
+          }}
+          className="press flex size-12 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full bg-white/15 backdrop-blur-[4px] hover:bg-white/25 md:hidden"
+        >
+          <span className={`menu-bar ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
+          <span className={`menu-bar ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+        </button>
+
         <ul className="hidden items-center gap-8 text-[16px] leading-[1.4] tracking-[0.2px] text-white md:flex">
           {navLinks.map(({ label, href }) => (
             <li key={label}>
@@ -98,7 +116,10 @@ export function SiteHeader() {
             label="Search"
             className="md:hidden"
             expanded={searchOpen}
-            onClick={() => setSearchOpen((v) => !v)}
+            onClick={() => {
+              setSearchOpen((v) => !v);
+              setMenuOpen(false);
+            }}
           />
           <IconButton
             icon="/icons/shopping-bag.svg"
@@ -108,8 +129,34 @@ export function SiteHeader() {
               toast(cartCount ? `${cartCount} item${cartCount > 1 ? "s" : ""} in your cart — checkout is coming soon` : "Your cart is empty")
             }
           />
-          <IconButton icon="/icons/user.svg" label="Account" onClick={() => toast("Account sign-in is coming soon")} />
+          <IconButton icon="/icons/user.svg" label="Account" onClick={() => openModal("signup")} />
         </div>
+
+        {menuOpen && (
+          <ul
+            id="mobile-menu"
+            className="drop-in absolute inset-x-5 top-full flex flex-col gap-1 rounded-[24px] bg-white p-2 text-[18px] font-medium text-ink shadow-lg sm:inset-x-10 md:hidden"
+          >
+            {navLinks.map(({ label, href }, i) => (
+              <li key={label} className="drop-in" style={{ animationDelay: `${60 + i * 60}ms` }}>
+                <a
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="press group flex items-center justify-between rounded-full px-5 py-3 hover:bg-field"
+                >
+                  {label}
+                  <Image
+                    src="/icons/chevron-dark.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Pencarian mobile: muncul di bawah navbar saat ikon search ditekan */}
         {searchOpen && (

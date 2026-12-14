@@ -59,8 +59,13 @@ src/
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
 Navbar: Shopping → `#products`, About → `#feature`, Stories → `#wellness`, logo → `#top`. Search (form, Enter) dan
 panel search mobile menggulir ke Our Products. "Add to cart" menambah keranjang klien (`src/lib/cart.ts`) → badge lime
-di ikon keranjang + label "Added ✓". Akun/keranjang & tautan `href="#"` memunculkan toast "… coming soon"
-(`components/ui/Toaster.tsx`, menangkap semua klik `a[href="#"]` supaya tidak lompat ke atas).
+di ikon keranjang + label "Added ✓". Keranjang → toast (`components/ui/Toaster.tsx`).
+**Tidak boleh ada `href="#"`.** Tujuan yang belum ada → modal form (`components/ui/FormModal.tsx`, `<dialog>` dengan
+status sukses): tautan `href="#contact"` (judul tautan jadi topik) atau `#signup` (tombol Account), atau `openModal()`
+dari `src/lib/modal.ts`. Form **belum mengirim data** ke mana pun. Menu mobile: tombol hamburger (< md) → panel tautan
+meluncur turun. Focus ring keyboard: hijau tua di latar terang, lime di header/hero/footer.
+Footer standar Sans Brothers: kredit "Designed & built by Sans Brothers" (sansbrothers.com), sosial Dribbble / Behance /
+LinkedIn / Instagram Sans Brothers (tab baru).
 Semua tombol/tautan berbentuk tombol memakai kelas `.press` (transisi warna + mengecil 0,95 saat ditekan; mati saat
 reduce-motion) plus animasi hover ikonnya sendiri. Tombol baru: beri `press`.
 
@@ -136,7 +141,7 @@ mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `d
 **Footer** (animasi teks saja): saat footer terlihat, tiap baris teks naik dari balik masker (`.ft-mask`/`.ft-text`,
 jeda per kolom 70 ms + per baris 55 ms); wordmark HOTTO (PNG dari Figma) dipotong per huruf dengan `clip-path`
 (batas di `data/footer.ts`) dan naik bergantian; tautan "berguling" saat hover (salinan lime masuk dari bawah).
-Tautan footer masih `#` dan email `hello@sansbrothers.com` sesuai desain — ganti dengan data asli.
+Tautan footer tanpa halaman membuka modal kontak; email `hello@sansbrothers.com`.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.

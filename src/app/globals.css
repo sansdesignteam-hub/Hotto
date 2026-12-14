@@ -495,13 +495,32 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 @keyframes toast-in { 0% { opacity: 0; translate: 0 16px; } 8%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 8px; } }
 .toast { animation: toast-in 2600ms var(--ease-out-expo) both; }
 
+/* Hamburger mobile */
+.menu-bar { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: translate 300ms var(--ease-out-expo), rotate 300ms var(--ease-out-expo); }
+
+/* Modal form: muncul dari bawah + latar memudar */
+@keyframes modal-in { from { opacity: 0; translate: 0 24px; scale: 0.97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.modal[open] { animation: modal-in 420ms var(--ease-out-expo) both; }
+.modal[open]::backdrop { animation: backdrop-in 300ms ease-out both; }
+
+/* Focus ring untuk keyboard: hijau tua di latar terang, lime di latar gelap/foto */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--color-forest); outline-offset: 3px;
+}
+header a:focus-visible, header button:focus-visible, footer a:focus-visible,
+#top ~ * a:focus-visible, .bg-btn-dark a:focus-visible, .bg-btn-dark:focus-visible {
+  outline-color: var(--color-lime);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
   .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float,
-  .burst, .burst-spin, .burst-bob, .cart-bump, .drop-in { animation: none !important; }
+  .burst, .burst-spin, .burst-bob, .cart-bump, .drop-in, .modal[open], .modal[open]::backdrop { animation: none !important; }
+  .menu-bar { transition: none; }
   .press:active, .detail-btn:active { scale: none; }
   .toast { animation-name: fade-in; animation-duration: 200ms; }
   .burst { opacity: 1; }
