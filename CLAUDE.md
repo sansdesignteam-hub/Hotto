@@ -53,6 +53,8 @@ src/
 - Ukuran pecahan di Our Products (18.793 / 13.155 / gap 46.983) dibulatkan ke 19 / 13 / 47.
 - Gambar produk di Our Products = aset yang sama dengan hero (pouch, kaleng, sachet).
 - Logo HOTTO berupa PNG di Figma.
+- Favicon = logo mark "H" (dipotong dari `logo.png`, lime di kotak `forest` membulat): `src/app/favicon.ico` (16/32/48),
+  `icon.png` 512, `apple-icon.png` 180. Tidak ada logo mark terpisah di Figma yang bisa diakses.
 - Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk).
 
 ## Interaktif
