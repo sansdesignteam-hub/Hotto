@@ -35,7 +35,7 @@ export function Hero() {
         <div className="flex w-full flex-col items-center gap-4">
           <a
             href="#products"
-            className="intro-fade group flex items-center gap-3 whitespace-nowrap rounded-full border border-white/30 py-1 pl-1 pr-2 sm:gap-4"
+            className="intro-fade press group flex items-center gap-3 whitespace-nowrap rounded-full border border-white/30 py-1 pl-1 pr-2 hover:border-white/60 hover:bg-white/10 sm:gap-4"
             style={{ animationDelay: "60ms" }}
           >
             <span className="rounded-[10px] bg-lime px-3 py-0.5 text-[12px] font-medium leading-[1.5] text-forest">
@@ -81,14 +81,20 @@ export function Hero() {
           >
             <a
               href="#products"
-              className="flex h-[45px] items-center justify-center gap-2 rounded-full px-4 text-[16px] font-medium text-white transition-colors hover:bg-white/10"
+              className="press group flex h-[45px] items-center justify-center gap-2 rounded-full px-4 text-[16px] font-medium text-white hover:bg-white/10"
             >
-              <Image src="/icons/bag.svg" alt="" width={21.4} height={21.4} />
+              <Image
+                src="/icons/bag.svg"
+                alt=""
+                width={21.4}
+                height={21.4}
+                className="transition-transform duration-300 group-hover:-rotate-12"
+              />
               Shop Now
             </a>
             <a
               href="#products"
-              className="group flex h-[45px] items-center justify-center gap-2 rounded-[24px] border border-white/24 pl-5 pr-3.5 text-[16px] font-medium text-white transition-colors hover:bg-white/10"
+              className="press group flex h-[45px] items-center justify-center gap-2 rounded-[24px] border border-white/24 pl-5 pr-3.5 text-[16px] font-medium text-white hover:bg-white/10"
             >
               Explore Flavors
               <Image

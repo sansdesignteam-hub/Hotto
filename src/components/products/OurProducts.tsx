@@ -214,14 +214,14 @@ function ArrowButton({ direction, onClick }: { direction: "prev" | "next"; onCli
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous products" : "Next products"}
-      className="flex size-[45px] items-center justify-center rounded-full bg-pebble transition-colors hover:bg-line"
+      className="press group flex size-[45px] items-center justify-center rounded-full bg-pebble hover:bg-line"
     >
       <Image
         src="/icons/chevron-dark.svg"
         alt=""
         width={24}
         height={24}
-        className={direction === "prev" ? "rotate-180" : undefined}
+        className={`transition-transform duration-300 ease-(--ease-out-expo) ${direction === "prev" ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`}
       />
     </button>
   );

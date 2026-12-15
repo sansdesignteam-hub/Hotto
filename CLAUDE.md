@@ -53,10 +53,23 @@ src/
 - Ukuran pecahan di Our Products (18.793 / 13.155 / gap 46.983) dibulatkan ke 19 / 13 / 47.
 - Gambar produk di Our Products = aset yang sama dengan hero (pouch, kaleng, sachet).
 - Logo HOTTO berupa PNG di Figma.
+- Favicon = logo mark "H" (dipotong dari `logo.png`, lime di kotak `forest` membulat): `src/app/favicon.ico` (16/32/48),
+  `icon.png` 512, `apple-icon.png` 180. Tidak ada logo mark terpisah di Figma yang bisa diakses.
 - Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk).
 
 ## Interaktif
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
+Navbar: Shopping → `#products`, About → `#feature`, Stories → `#wellness`, logo → `#top`. Search (form, Enter) dan
+panel search mobile menggulir ke Our Products. "Add to cart" menambah keranjang klien (`src/lib/cart.ts`) → badge lime
+di ikon keranjang + label "Added ✓". Keranjang → toast (`components/ui/Toaster.tsx`).
+**Tidak boleh ada `href="#"`.** Tujuan yang belum ada → modal form (`components/ui/FormModal.tsx`, `<dialog>` dengan
+status sukses): tautan `href="#contact"` (judul tautan jadi topik) atau `#signup` (tombol Account), atau `openModal()`
+dari `src/lib/modal.ts`. Form **belum mengirim data** ke mana pun. Menu mobile: tombol hamburger (< md) → panel tautan
+meluncur turun. Focus ring keyboard: hijau tua di latar terang, lime di header/hero/footer.
+Footer standar Sans Brothers: kredit "Designed & built by Sans Brothers" (sansbrothers.com), sosial Dribbble / Behance /
+LinkedIn / Instagram Sans Brothers (tab baru).
+Semua tombol/tautan berbentuk tombol memakai kelas `.press` (transisi warna + mengecil 0,95 saat ditekan; mati saat
+reduce-motion) plus animasi hover ikonnya sendiri. Tombol baru: beri `press`.
 
 ## Motion
 **Tinggi hero** = tinggi layar (`lg:h-svh`, min 640px, maks 1000px). Kanvas kemasan (posisi dalam %) menempel di
@@ -130,7 +143,7 @@ mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `d
 **Footer** (animasi teks saja): saat footer terlihat, tiap baris teks naik dari balik masker (`.ft-mask`/`.ft-text`,
 jeda per kolom 70 ms + per baris 55 ms); wordmark HOTTO (PNG dari Figma) dipotong per huruf dengan `clip-path`
 (batas di `data/footer.ts`) dan naik bergantian; tautan "berguling" saat hover (salinan lime masuk dari bawah).
-Tautan footer masih `#` dan email `hello@sansbrothers.com` sesuai desain — ganti dengan data asli.
+Tautan footer tanpa halaman membuka modal kontak; email `hello@sansbrothers.com`.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.

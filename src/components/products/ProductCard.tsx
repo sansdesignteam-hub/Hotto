@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { CroppedImage } from "@/components/ui/CroppedImage";
 import { packages, type Product } from "@/data/products";
 import { useInView } from "@/components/ui/useInView";
+import { addToCart, toast } from "@/lib/cart";
 
 const sizes = "(min-width: 768px) 420px, 60vw";
 
@@ -49,6 +50,20 @@ export function ProductCard({ product, index, open, onToggle, duplicate = false 
   // Desktop: jeda 100 ms berurutan kiri → kanan. Mobile: tiap card muncul sendiri.
   const delay = { "--stagger": `${index * 100}ms` } as CSSProperties;
 
+  // "Add to cart": tambah ke keranjang + label berubah "Added" sebentar.
+  const [added, setAdded] = useState(false);
+  useEffect(() => {
+    if (!added) return;
+    const t = window.setTimeout(() => setAdded(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [added]);
+  const onAdd = (e: MouseEvent) => {
+    e.stopPropagation();
+    addToCart();
+    setAdded(true);
+    toast(`${product.grade} ${product.size} added to cart`);
+  };
+
   const onClick = () => {
     if (window.matchMedia("(hover: none)").matches) onToggle();
   };
@@ -84,17 +99,29 @@ export function ProductCard({ product, index, open, onToggle, duplicate = false 
           <button
             type="button"
             tabIndex={tab}
-            onClick={(e) => e.stopPropagation()}
-            className="flex h-[45px] items-center justify-center gap-2 rounded-full bg-btn-dark px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink"
+            onClick={onAdd}
+            className={`press group/add flex h-[45px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium hover:bg-ink hover:text-white ${added ? "bg-lime text-forest" : "bg-btn-dark text-white"}`}
           >
-            <Image src="/icons/bag.svg" alt="" width={20} height={20} />
-            Add to cart
+            {added ? (
+              <span className="drop-in">Added ✓</span>
+            ) : (
+              <>
+                <Image
+                  src="/icons/bag.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="transition-transform duration-300 group-hover/add:-rotate-12"
+                />
+                Add to cart
+              </>
+            )}
           </button>
           <a
-            href="#"
+            href="#feature"
             tabIndex={tab}
             onClick={(e) => e.stopPropagation()}
-            className="group/link flex h-[45px] items-center justify-center gap-1 rounded-full border border-line text-[15px] font-medium text-ink transition-colors hover:bg-white"
+            className="press group/link flex h-[45px] items-center justify-center gap-1 rounded-full border border-line text-[15px] font-medium text-ink hover:border-ink/30 hover:bg-white"
           >
             View details
             <Image

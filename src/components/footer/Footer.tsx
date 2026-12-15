@@ -7,7 +7,7 @@ import { footerColumns, socials, wordmarkLetters } from "@/data/footer";
  * Teks yang naik dari balik garis (masker) saat footer terlihat.
  * Tautan: saat hover teks "berguling" ke atas dan salinannya masuk dari bawah.
  */
-function Line({ children, delay, href }: { children: string; delay: number; href?: string }) {
+function Line({ children, delay, href, external }: { children: string; delay: number; href?: string; external?: boolean }) {
   const style = { "--d": `${delay}ms` } as CSSProperties;
   const text: ReactNode = href ? (
     <>
@@ -20,7 +20,11 @@ function Line({ children, delay, href }: { children: string; delay: number; href
   return (
     <span className="ft-mask" style={style}>
       {href ? (
-        <a href={href} className="ft-text ft-link">
+        <a
+          href={href}
+          className="ft-text ft-link"
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
           {text}
         </a>
       ) : (
@@ -74,8 +78,10 @@ export function Footer() {
               <li key={s.name} className="ft-pop" style={{ "--d": `${450 + i * 70}ms` } as CSSProperties}>
                 <a
                   href={s.href}
-                  aria-label={s.name}
-                  className="flex size-[36.957px] items-center justify-center rounded-[8px] bg-white transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.name} (opens in a new tab)`}
+                  className="press flex size-[36.957px] items-center justify-center rounded-[8px] bg-white hover:-translate-y-0.5 hover:bg-lime"
                 >
                   <Image src={s.icon} alt="" width={s.w} height={s.h} className={s.boxed ? "size-full" : undefined} />
                 </a>
@@ -85,7 +91,7 @@ export function Footer() {
         </div>
 
         <div className="relative flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Line href="#" delay={520}>Privacy Policy</Line>
+          <Line href="#contact" delay={520}>Privacy Policy</Line>
           <span className="ft-mask sm:order-none" style={{ "--d": "580ms" } as CSSProperties}>
             <span className="ft-text flex items-center gap-1">
               All right reserved
@@ -93,8 +99,17 @@ export function Footer() {
               Hotto 2026
             </span>
           </span>
-          <Line href="#" delay={640}>Term of service</Line>
+          <Line href="#contact" delay={640}>Term of service</Line>
         </div>
+
+        <p className="relative flex flex-wrap items-center gap-x-1.5 text-[14px] text-white/70">
+          <span className="ft-mask" style={{ "--d": "700ms" } as CSSProperties}>
+            <span className="ft-text">Designed &amp; built by</span>
+          </span>
+          <Line href="https://www.sansbrothers.com/" delay={740} external>
+            Sans Brothers
+          </Line>
+        </p>
       </InView>
     </footer>
   );

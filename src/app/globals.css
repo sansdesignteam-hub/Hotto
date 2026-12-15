@@ -323,7 +323,7 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 
 .feature-card { transition: transform 500ms var(--ease-out-expo), box-shadow 500ms var(--ease-out-expo); }
 .feature-photo { transition: transform 900ms var(--ease-out-expo); }
-.detail-btn { transition: color 300ms ease-out, border-color 300ms ease-out; }
+.detail-btn { transition: color 300ms ease-out, border-color 300ms ease-out, scale 180ms var(--ease-out-expo); }
 .detail-fill { transform: scaleY(0); transform-origin: 50% 100%; transition: transform 450ms var(--ease-out-expo); }
 .detail-arrow { width: 0; opacity: 0; transform: translate(-6px, 6px); transition: width 400ms var(--ease-out-expo), opacity 300ms ease-out, transform 400ms var(--ease-out-expo); }
 @media (hover: hover) {
@@ -477,13 +477,52 @@ html:has(.roll[data-dragging="true"]) { cursor: grabbing; }
 .ft-pop { opacity: 0; transform: scale(0.6); transition: opacity 400ms ease-out var(--d), transform 700ms var(--ease-out-expo) var(--d); }
 [data-inview="true"] .ft-pop { opacity: 1; transform: none; }
 
+/* ── Tombol: umpan balik tekan (semua tombol & tautan berbentuk tombol) ── */
+.press {
+  transition: color 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out,
+    opacity 200ms ease-out, scale 180ms var(--ease-out-expo), translate 300ms var(--ease-out-expo);
+}
+.press:active { scale: 0.95; }
+.detail-btn:active { scale: 0.97; }
+
+/* Badge keranjang: meletup tiap kali jumlah berubah */
+@keyframes cart-bump { 0% { scale: 0.4; } 55% { scale: 1.25; } 100% { scale: 1; } }
+.cart-bump { animation: cart-bump 450ms var(--ease-out-expo) both; }
+
+/* Panel pencarian mobile & notifikasi */
+@keyframes drop-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+.drop-in { animation: drop-in 280ms var(--ease-out-expo) both; }
+@keyframes toast-in { 0% { opacity: 0; translate: 0 16px; } 8%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 8px; } }
+.toast { animation: toast-in 2600ms var(--ease-out-expo) both; }
+
+/* Hamburger mobile */
+.menu-bar { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: translate 300ms var(--ease-out-expo), rotate 300ms var(--ease-out-expo); }
+
+/* Modal form: muncul dari bawah + latar memudar */
+@keyframes modal-in { from { opacity: 0; translate: 0 24px; scale: 0.97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.modal[open] { animation: modal-in 420ms var(--ease-out-expo) both; }
+.modal[open]::backdrop { animation: backdrop-in 300ms ease-out both; }
+
+/* Focus ring untuk keyboard: hijau tua di latar terang, lime di latar gelap/foto */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--color-forest); outline-offset: 3px;
+}
+header a:focus-visible, header button:focus-visible, footer a:focus-visible,
+#top ~ * a:focus-visible, .bg-btn-dark a:focus-visible, .bg-btn-dark:focus-visible {
+  outline-color: var(--color-lime);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rr-block, .rr-text, .intro-fade, .intro-appear,
   .drop-pouch, .drop-tin, .tilt-tin, .drop-foil, .tilt-foil,
   .float-pouch, .float-tin, .float-foil,
   .marquee-track, .powder-dot, .flow-line, .sticker-pop, .sticker-float,
-  .burst, .burst-spin, .burst-bob { animation: none !important; }
+  .burst, .burst-spin, .burst-bob, .cart-bump, .drop-in, .modal[open], .modal[open]::backdrop { animation: none !important; }
+  .menu-bar { transition: none; }
+  .press:active, .detail-btn:active { scale: none; }
+  .toast { animation-name: fade-in; animation-duration: 200ms; }
   .burst { opacity: 1; }
   .testimonial-track, .testimonial-slide { transition: none !important; }
   .ft-text, .ft-letter, .ft-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
