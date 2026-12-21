@@ -167,7 +167,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
               aria-label={`Show testimonial ${i + 1}`}
               aria-current={i === index}
               onClick={() => go(i)}
-              className="group/dot py-3"
+              className="press group/dot py-3"
             >
               <span
                 className={`dot relative block h-1 overflow-hidden rounded-[32px] bg-black/12 transition-[width] duration-500 ease-(--ease-out-expo) group-hover/dot:bg-black/25 ${i === index ? "w-[55px]" : "w-[28px]"}`}

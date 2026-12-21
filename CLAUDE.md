@@ -35,7 +35,7 @@ src/
 | Our Products | `4:166` (1440×637) | judul, 3 produk dengan garis pemisah, panah carousel |
 | Wellness | `20:101` (1440×2156) | judul hijau di latar mint, foto besar wanita minum matcha + stiker starburst "Yummy!", bento: kartu wellness (daun teh), kartu lifestyle (latte + 3 pil manfaat), kartu testimoni |
 | Feature | `16:55` (1440×1039) | label + judul + deskripsi, 2 stiker (Pure Harmony / Calm Essence), foto latar whisk matcha (dibalik horizontal, pudar putih di atas), 2 kartu produk mengambang dengan harga & tombol Detail Product |
-| Footer | `24:206` (1440×499) | latar `pine` #06330C, 5 kolom (tautan, alamat, kontak), ikon sosial, Privacy / © Hotto 2026 / Terms, wordmark "HOTTO" 8% di belakang |
+| Footer | `24:206` (1440×499) | latar `pine` #06330C, 5 kolom (tautan, alamat, email — nomor telepon dihapus), ikon sosial, Privacy / © Hotto 2026 / Terms, wordmark "HOTTO" 8% di belakang |
 
 ## Token desain (dari Figma)
 - Font: **Inter Tight** (Regular/Medium) untuk semua teks; **Fira Code** hanya untuk banner promo.
@@ -53,10 +53,24 @@ src/
 - Ukuran pecahan di Our Products (18.793 / 13.155 / gap 46.983) dibulatkan ke 19 / 13 / 47.
 - Gambar produk di Our Products = aset yang sama dengan hero (pouch, kaleng, sachet).
 - Logo HOTTO berupa PNG di Figma.
+- Favicon = logo mark "H" (vektor hasil trace huruf H dari `logo.png`, latar transparan): `src/app/icon.svg` (hijau tua,
+  lime di mode gelap), `favicon.ico` (16/32/48/64, transparan), `apple-icon.png` 180 di latar putih. Ganti dengan SVG logo mark
+  resmi bila ada (Figma tidak bisa diakses).
 - Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk).
 
 ## Interaktif
 Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll down → Our Products, carousel prev/next.
+Navbar: Shopping → `#products`, About → `#feature`, Stories → `#wellness`, logo → `#top`. Search (form, Enter) dan
+panel search mobile menggulir ke Our Products. "Add to cart" menambah keranjang klien (`src/lib/cart.ts`) → badge lime
+di ikon keranjang + label "Added ✓". Keranjang → toast (`components/ui/Toaster.tsx`).
+**Tidak boleh ada `href="#"`.** Tujuan yang belum ada → modal form (`components/ui/FormModal.tsx`, `<dialog>` dengan
+status sukses): tautan `href="#contact"` (judul tautan jadi topik) atau `#signup` (tombol Account), atau `openModal()`
+dari `src/lib/modal.ts`. Form **belum mengirim data** ke mana pun. Menu mobile: tombol hamburger (< md) → panel tautan
+meluncur turun. Focus ring keyboard: hijau tua di latar terang, lime di header/hero/footer.
+Footer standar Sans Brothers: kredit "Designed & built by Sans Brothers" (sansbrothers.com), sosial Dribbble / Behance /
+LinkedIn / Instagram Sans Brothers (tab baru).
+Semua tombol/tautan berbentuk tombol memakai kelas `.press` (transisi warna + mengecil 0,95 saat ditekan; mati saat
+reduce-motion) plus animasi hover ikonnya sendiri. Tombol baru: beri `press`.
 
 ## Motion
 **Tinggi hero** = tinggi layar (`lg:h-svh`, min 640px, maks 1000px). Kanvas kemasan (posisi dalam %) menempel di
@@ -130,7 +144,7 @@ mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `d
 **Footer** (animasi teks saja): saat footer terlihat, tiap baris teks naik dari balik masker (`.ft-mask`/`.ft-text`,
 jeda per kolom 70 ms + per baris 55 ms); wordmark HOTTO (PNG dari Figma) dipotong per huruf dengan `clip-path`
 (batas di `data/footer.ts`) dan naik bergantian; tautan "berguling" saat hover (salinan lime masuk dari bawah).
-Tautan footer masih `#` dan email `hello@sansbrothers.com` sesuai desain — ganti dengan data asli.
+Tautan footer tanpa halaman membuka modal kontak; email `hello@sansbrothers.com`.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.
