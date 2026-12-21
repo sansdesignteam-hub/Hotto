@@ -133,7 +133,7 @@ latte di Figma (kaleng minuman merek lain, tertutup penuh) sengaja tidak dipakai
 **Latar judul Our Products** (`TitleBackdrop`): default tanpa latar. Eksplorasi lewat URL `?bg=marquee`
 (teks raksasa bergaris) atau `?bg=powder` (butiran matcha melayang).
 
-Efek teks = `components/ui/RiseReveal.tsx` (konsep balok seperti video referensi, tapi gerak vertikal & satu balok); gradasi headline mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran, `@property --gp`; berhenti saat hero di luar layar & reduce-motion). Kemasan tanpa drop-shadow.
+Efek teks = `components/ui/RiseReveal.tsx` (konsep balok seperti video referensi, tapi gerak vertikal & satu balok); gradasi headline mengalir kiri → kanan (white ↔ `#ECF69B`, 18 s per putaran; gradasi 2× lebar digeser lewat `background-position` dari JS ±7×/detik di `HeroMotionGate` — **jangan** dijadikan animasi CSS per frame: dulu memakan ±37% CPU mobile saat hero diam, sekarang ±8%; berhenti saat hero di luar layar & reduce-motion). Balok rise reveal memakai translate+scale (tanpa `transform-origin` di keyframe) agar tetap di compositor. Kemasan tanpa drop-shadow.
 
 **Kursor kustom** (`components/ui/CustomCursor.tsx`, dipasang di `app/layout.tsx`; kursor sistem tetap tampil):
 titik hijau tua yang mengikuti dengan jeda & memanjang ke arah gerak → cincin (`mix-blend-mode: difference`) di atas
@@ -158,6 +158,8 @@ Tailwind v4 memakai properti `translate`, jadi aman digabung dengan animasi `tra
 - Baris headline & pil "Special Order" `whitespace-nowrap`: font fallback lebih lebar dari Inter Tight dan
   bikin teks terbungkus → layout shift. Jangan dihapus.
 - Ukuran terakhir (lokal, mobile 1,6 Mbps + CPU 4×): LCP ±1,7 dtk, CLS ±0,014, halaman ±440 KB.
+- Lighthouse lokal 21 Des 2026: mobile 92–96 (LCP 2,8–3,3 dtk simulasi, TBT ≤ 80 ms, CLS 0), desktop 100; A11y/BP/SEO 100.
+  Scroll seluruh halaman 60 fps (CPU 4×). Lighthouse lokal di container ini berisik — ulangi 3× dan pakai median.
 
 Catatan teknis: kelas animasi di `globals.css` berada di luar `@layer`, jadi utility Tailwind seperti
 `[animation-delay:…]` kalah. Atur delay lewat `style` inline atau kelas CSS tersendiri.
