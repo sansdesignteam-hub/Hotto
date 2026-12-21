@@ -77,10 +77,10 @@ body {
    teks muncul di balik balok lalu ikut naik 0.18em. Lihat components/ui/RiseReveal.tsx. */
 
 @keyframes rr-block {
-  0%   { transform: scaleY(0); transform-origin: 50% 100%; }
-  42%  { transform: scaleY(1); transform-origin: 50% 100%; }
-  52%  { transform: scaleY(1); transform-origin: 50% 0%; }
-  100% { transform: scaleY(0); transform-origin: 50% 0%; }
+  /* tumbuh dari bawah lalu terangkat ke atas — translate menggantikan transform-origin agar tetap di compositor */
+  0%   { transform: translateY(50%) scaleY(0); }
+  42%, 52% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(-50%) scaleY(0); }
 }
 @keyframes rr-text {
   0%, 46% { opacity: 0; transform: translateY(0.18em); }
@@ -101,22 +101,20 @@ body {
 [data-inview="false"] .rr-text { animation-play-state: paused; }
 
 /* Gradasi teks mengalir: gelombang --ga ↔ --gb bergerak kiri → kanan, satu putaran per 18 s.
-   --gp (fase) dianimasikan di pembungkus baris lalu diwarisi teksnya. */
-@property --gp { syntax: "<number>"; inherits: true; initial-value: 0; }
-@keyframes flow { to { --gp: 1; } }
-.flow-line { animation: flow 18s linear infinite; }
+   Gradasi periodik selebar 2× teks; posisinya digeser dari JS ±12 kali/detik (HeroMotionGate), bukan
+   animasi CSS per frame — gerakannya lambat, jadi tetap tampak halus tapi CPU mobile hampir tidak terpakai. */
 .flow-text {
-  background-image: linear-gradient(90deg,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0 - var(--gp)) * 1turn))) 0%,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.25 - var(--gp)) * 1turn))) 25%,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.5 - var(--gp)) * 1turn))) 50%,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((0.75 - var(--gp)) * 1turn))) 75%,
-    color-mix(in oklab, var(--ga), var(--gb) calc(50% - 50% * cos((1 - var(--gp)) * 1turn))) 100%);
+  --gm: color-mix(in oklab, var(--ga), var(--gb));
+  background-image: linear-gradient(in oklab 90deg,
+    var(--ga) 0%, var(--gm) 12.5%, var(--gb) 25%, var(--gm) 37.5%,
+    var(--ga) 50%, var(--gm) 62.5%, var(--gb) 75%, var(--gm) 87.5%, var(--ga) 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-[data-offscreen="true"] .flow-line { animation-play-state: paused; }
+
 
 /* ───────────────────────── Hero: intro timeline ─────────────────────────
    0.15–1.40  headline per baris "rise reveal" (baris 2 +140 ms)
