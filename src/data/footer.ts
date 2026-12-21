@@ -23,7 +23,6 @@ export const footerColumns: FooterLink[][] = [
   // alamat: teks biasa
   [{ label: "1234 Elm Street, Apt 56B," }, { label: "London, SW1A 1AA," }, { label: "United Kingdom." }],
   [
-    { label: "+60 32 5781 8915", href: "tel:+603257818915" },
     { label: "hello@sansbrothers.com", href: "mailto:hello@sansbrothers.com" },
   ],
 ];

@@ -35,7 +35,7 @@ src/
 | Our Products | `4:166` (1440×637) | judul, 3 produk dengan garis pemisah, panah carousel |
 | Wellness | `20:101` (1440×2156) | judul hijau di latar mint, foto besar wanita minum matcha + stiker starburst "Yummy!", bento: kartu wellness (daun teh), kartu lifestyle (latte + 3 pil manfaat), kartu testimoni |
 | Feature | `16:55` (1440×1039) | label + judul + deskripsi, 2 stiker (Pure Harmony / Calm Essence), foto latar whisk matcha (dibalik horizontal, pudar putih di atas), 2 kartu produk mengambang dengan harga & tombol Detail Product |
-| Footer | `24:206` (1440×499) | latar `pine` #06330C, 5 kolom (tautan, alamat, kontak), ikon sosial, Privacy / © Hotto 2026 / Terms, wordmark "HOTTO" 8% di belakang |
+| Footer | `24:206` (1440×499) | latar `pine` #06330C, 5 kolom (tautan, alamat, email — nomor telepon dihapus), ikon sosial, Privacy / © Hotto 2026 / Terms, wordmark "HOTTO" 8% di belakang |
 
 ## Token desain (dari Figma)
 - Font: **Inter Tight** (Regular/Medium) untuk semua teks; **Fira Code** hanya untuk banner promo.
