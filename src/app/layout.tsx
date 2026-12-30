@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Toaster } from "@/components/ui/Toaster";
-import { FormModal } from "@/components/ui/FormModal";
 
 // Font lokal: di-preload & diberi fallback Arial yang ukurannya disesuaikan,
 // supaya headline tidak berubah jumlah baris saat font selesai dimuat (CLS).
@@ -36,7 +35,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <CustomCursor />
         <Toaster />
-        <FormModal />
       </body>
     </html>
   );

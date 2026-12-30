@@ -21,7 +21,7 @@ src/
     feature/      Feature, FeatureCard, Sticker, DraggableCard
     wellness/     Wellness (judul, foto besar + stiker, bento), QuoteFill
     footer/       Footer (kolom tautan, sosial, wordmark HOTTO per huruf)
-    ui/           CroppedImage (crop gambar ala Figma), useInView, InView, RiseReveal
+    ui/           CroppedImage, Toaster, CustomCursor, (crop gambar ala Figma), useInView, InView, RiseReveal
   data/products.ts  data produk + crop kemasan
   data/feature.ts   teks, harga & foto kartu section Feature
   data/wellness.ts  teks, foto & testimoni section Wellness
@@ -53,7 +53,8 @@ src/
 - Ukuran pecahan di Our Products (18.793 / 13.155 / gap 46.983) dibulatkan ke 19 / 13 / 47.
 - Gambar produk di Our Products = aset yang sama dengan hero (pouch, kaleng, sachet).
 - Logo HOTTO berupa PNG di Figma.
-- Favicon = logo mark "H" (vektor hasil trace huruf H dari `logo.png`, latar transparan): `src/app/icon.svg` (hijau tua,
+- Favicon = logo mark "H" (+ manifest `src/app/manifest.ts`, `public/icon-192.png`/`icon-512.png` lime di hijau tua; perbandingan
+  tab terang/gelap di project files `hotto/favicon-check.png`) = (vektor hasil trace huruf H dari `logo.png`, latar transparan): `src/app/icon.svg` (hijau tua,
   lime di mode gelap), `favicon.ico` (16/32/48/64, transparan), `apple-icon.png` 180 di latar putih. Ganti dengan SVG logo mark
   resmi bila ada (Figma tidak bisa diakses).
 - Desain hanya desktop 1440px; layout tablet & mobile dirancang sendiri (teks hero di atas produk).
@@ -63,12 +64,15 @@ Tutup banner, search, keranjang, akun, CTA Shop Now / Explore Flavors, scroll do
 Navbar: Shopping → `#products`, About → `#feature`, Stories → `#wellness`, logo → `#top`. Search (form, Enter) dan
 panel search mobile menggulir ke Our Products. "Add to cart" menambah keranjang klien (`src/lib/cart.ts`) → badge lime
 di ikon keranjang + label "Added ✓". Keranjang → toast (`components/ui/Toaster.tsx`).
-**Tidak boleh ada `href="#"`.** Tujuan yang belum ada → modal form (`components/ui/FormModal.tsx`, `<dialog>` dengan
-status sukses): tautan `href="#contact"` (judul tautan jadi topik) atau `#signup` (tombol Account), atau `openModal()`
-dari `src/lib/modal.ts`. Form **belum mengirim data** ke mana pun. Menu mobile: tombol hamburger (< md) → panel tautan
-meluncur turun. Focus ring keyboard: hijau tua di latar terang, lime di header/hero/footer.
-Footer standar Sans Brothers: kredit "Designed & built by Sans Brothers" (sansbrothers.com), sosial Dribbble / Behance /
-LinkedIn / Instagram Sans Brothers (tab baru).
+**Tidak boleh ada `href="#"` dan tidak boleh pop-up modal** (standar SB G1). Tujuan yang belum ada (tautan footer,
+Privacy, Terms, tombol Account) → email bisnis dengan subjek "HOTTO — <tombol>" lewat `enquiry()` di `src/lib/enquiry.ts`.
+Menu mobile: tombol hamburger (< md) → panel tautan meluncur turun; mengunci scroll, tutup dengan Esc / klik di luar /
+klik tautan, fokus kembali ke tombol. Panel search mobile juga tutup dengan Esc. Focus ring keyboard: hijau tua di latar
+terang, lime di header/hero/footer.
+**Blok kredit SB (wajib, G1)** di footer: baris bawah tengah `©HOTTO x SANS BROTHERS` (menggantikan "All right reserved ©
+Hotto 2026"), "A concept project by **Sans Brothers**." (link sansbrothers.com), "HOTTO is a concept project and is not for
+sale. Product images are AI-generated or edited.", kolom 5 "Business enquiry" → hello@sansbrothers.com, label "Follow
+Sans Brothers" + ikon Dribbble, Behance, Instagram, LinkedIn, Contra (urutan wajib, tab baru). Nomor telepon dilarang.
 Semua tombol/tautan berbentuk tombol memakai kelas `.press` (transisi warna + mengecil 0,95 saat ditekan; mati saat
 reduce-motion) plus animasi hover ikonnya sendiri. Tombol baru: beri `press`.
 
@@ -144,7 +148,7 @@ mati di layar sentuh & reduce-motion. Gambar baru yang interaktif: cukup beri `d
 **Footer** (animasi teks saja): saat footer terlihat, tiap baris teks naik dari balik masker (`.ft-mask`/`.ft-text`,
 jeda per kolom 70 ms + per baris 55 ms); wordmark HOTTO (PNG dari Figma) dipotong per huruf dengan `clip-path`
 (batas di `data/footer.ts`) dan naik bergantian; tautan "berguling" saat hover (salinan lime masuk dari bawah).
-Tautan footer tanpa halaman membuka modal kontak; email `hello@sansbrothers.com`.
+Tautan footer tanpa halaman membuka email bisnis (subjek berisi nama tombol); email `hello@sansbrothers.com`.
 
 Loop (float kemasan, latar judul) dijeda saat tidak terlihat. Semua animasi mati saat
 `prefers-reduced-motion: reduce`.

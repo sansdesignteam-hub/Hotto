@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast, useCartCount } from "@/lib/cart";
-import { openModal } from "@/lib/modal";
+import { enquiry } from "@/lib/enquiry";
 
 const navLinks = [
   { label: "Shopping", href: "#products" },
@@ -24,6 +24,31 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const cartCount = useCartCount();
+  const navRef = useRef<HTMLElement>(null);
+
+  // Menu & pencarian mobile: Esc / klik di luar menutup dan fokus kembali ke tombolnya; menu mengunci scroll halaman.
+  useEffect(() => {
+    if (!menuOpen && !searchOpen) return;
+    const toggle = document.getElementById(menuOpen ? "menu-toggle" : "search-toggle");
+    const close = (refocus: boolean) => {
+      setMenuOpen(false);
+      setSearchOpen(false);
+      if (refocus) toggle?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close(true);
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) close(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    const root = document.documentElement;
+    if (menuOpen) root.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+      root.style.overflow = "";
+    };
+  }, [menuOpen, searchOpen]);
 
   return (
     <header id="top" className="absolute inset-x-0 top-0 z-40">
@@ -36,7 +61,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setBannerOpen(false)}
             aria-label="Close banner"
-            className="press group absolute right-6 top-1/2 -translate-y-1/2 rounded-full p-0.5 hover:opacity-60"
+            className="press group absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-2.5 hover:opacity-60 sm:right-4"
           >
             <Image
               src="/icons/close.svg"
@@ -49,9 +74,10 @@ export function SiteHeader() {
         </div>
       )}
 
-      <nav className="relative flex items-center justify-between gap-3 px-5 py-4 sm:px-10">
+      <nav ref={navRef} className="relative flex items-center justify-between gap-3 px-5 py-4 sm:px-10">
         {/* Menu mobile: tombol hamburger → panel tautan meluncur turun */}
         <button
+          id="menu-toggle"
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
@@ -113,6 +139,7 @@ export function SiteHeader() {
           </form>
           <IconButton
             icon="/icons/search.svg"
+            id="search-toggle"
             label="Search"
             className="md:hidden"
             expanded={searchOpen}
@@ -129,7 +156,7 @@ export function SiteHeader() {
               toast(cartCount ? `${cartCount} item${cartCount > 1 ? "s" : ""} in your cart — checkout is coming soon` : "Your cart is empty")
             }
           />
-          <IconButton icon="/icons/user.svg" label="Account" onClick={() => openModal("signup")} />
+          <IconButton icon="/icons/user.svg" label="Account" onClick={() => (window.location.href = enquiry("Account"))} />
         </div>
 
         {menuOpen && (
@@ -193,6 +220,7 @@ export function SiteHeader() {
 }
 
 function IconButton({
+  id,
   icon,
   label,
   className = "",
@@ -200,6 +228,7 @@ function IconButton({
   expanded,
   onClick,
 }: {
+  id?: string;
   icon: string;
   label: string;
   className?: string;
@@ -209,6 +238,7 @@ function IconButton({
 }) {
   return (
     <button
+      id={id}
       type="button"
       aria-label={label}
       aria-expanded={expanded}
