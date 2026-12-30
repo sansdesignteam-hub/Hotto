@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { InView } from "@/components/ui/InView";
 import { footerColumns, socials, wordmarkLetters } from "@/data/footer";
+import { PROJECT_NAME, enquiry } from "@/lib/enquiry";
 
 /**
  * Teks yang naik dari balik garis (masker) saat footer terlihat.
@@ -73,7 +74,11 @@ export function Footer() {
             ))}
           </nav>
 
-          <ul aria-label="Social media" className="flex items-center gap-[17.391px] lg:justify-end">
+          <div className="flex flex-col gap-3 lg:items-end">
+          <p className="ft-mask text-[14px] text-white/70" style={{ "--d": "420ms" } as CSSProperties}>
+            <span className="ft-text">Follow Sans Brothers</span>
+          </p>
+          <ul aria-label="Follow Sans Brothers" className="flex flex-wrap items-center gap-[17.391px] lg:justify-end">
             {socials.map((s, i) => (
               <li key={s.name} className="ft-pop" style={{ "--d": `${450 + i * 70}ms` } as CSSProperties}>
                 <a
@@ -88,28 +93,38 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
 
         <div className="relative flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Line href="#contact" delay={520}>Privacy Policy</Line>
+          <Line href={enquiry("Privacy Policy")} delay={520}>Privacy Policy</Line>
           <span className="ft-mask sm:order-none" style={{ "--d": "580ms" } as CSSProperties}>
-            <span className="ft-text flex items-center gap-1">
-              All right reserved
-              <Image src="/icons/copyright.svg" alt="©" width={20} height={20} />
-              Hotto 2026
-            </span>
+            <span className="ft-text">©{PROJECT_NAME} x SANS BROTHERS</span>
           </span>
-          <Line href="#contact" delay={640}>Term of service</Line>
+          <Line href={enquiry("Term of service")} delay={640}>Term of service</Line>
         </div>
 
-        <p className="relative flex flex-wrap items-center gap-x-1.5 text-[14px] text-white/70">
-          <span className="ft-mask" style={{ "--d": "700ms" } as CSSProperties}>
-            <span className="ft-text">Designed &amp; built by</span>
-          </span>
-          <Line href="https://www.sansbrothers.com/" delay={740} external>
-            Sans Brothers
-          </Line>
-        </p>
+        {/* Blok kredit SB (wajib, standar G1): konsep + disclaimer */}
+        <div className="relative flex flex-col gap-2 border-t border-white/15 pt-5 text-[14px] leading-[1.5] text-white/75 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+          <p className="flex flex-wrap items-center gap-x-1">
+            <span className="ft-mask" style={{ "--d": "700ms" } as CSSProperties}>
+              <span className="ft-text">A concept project by</span>
+            </span>
+            <span className="inline-flex font-medium text-white">
+              <Line href="https://www.sansbrothers.com/" delay={740} external>
+                Sans Brothers
+              </Line>
+              <span className="ft-mask" style={{ "--d": "760ms" } as CSSProperties}>
+                <span className="ft-text">.</span>
+              </span>
+            </span>
+          </p>
+          <p className="ft-mask lg:max-w-[640px] lg:text-right" style={{ "--d": "800ms" } as CSSProperties}>
+            <span className="ft-text">
+              {PROJECT_NAME} is a concept project and is not for sale. Product images are AI-generated or edited.
+            </span>
+          </p>
+        </div>
       </InView>
     </footer>
   );
